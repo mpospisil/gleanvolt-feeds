@@ -1,0 +1,146 @@
+@page "/"
+@implements IDisposable
+@inject SampleTariff Feed
+@inject PluginSettings Settings
+@inject Gleanvolt.Providers.Client.Tariff.TariffProviderConnection Connection
+
+@*
+    The sample's page, shown on Gleanvolt's Settings under Tariff: the feed layer's frame (the status, Gleanvolt, when it
+    last sent), the pattern the sample sends, and its two settings, the prices. Saving takes effect on the next answer,
+    and a connected Gleanvolt gets one right away.
+*@
+
+<FeedFrame>
+    <ChildContent>
+        <section>
+            <h2>@PageText.Tariff</h2>
+
+            <p class="muted">@PageText.TariffIntro</p>
+
+            <dl>
+                <dt>@PageText.Low</dt>
+                <dd id="low-in-use">@PriceText(Feed.LowPrice)</dd>
+                <dt>@PageText.High</dt>
+                <dd id="high-in-use">@PriceText(Feed.HighPrice)</dd>
+            </dl>
+        </section>
+    </ChildContent>
+
+    <Settings>
+        <section>
+            <h2>@PageText.PricesHeading</h2>
+
+            <p class="muted">@PageText.PricesIntro</p>
+
+            <label for="low-price">@PageText.LowPrice@Unit</label>
+            <input id="low-price" type="text" inputmode="decimal" autocomplete="off" @bind="_low" @bind:event="oninput"
+                   placeholder="@PageText.OwnersPrice" />
+
+            <label for="high-price">@PageText.HighPrice@Unit</label>
+            <input id="high-price" type="text" inputmode="decimal" autocomplete="off" @bind="_high" @bind:event="oninput"
+                   placeholder="@PageText.OwnersPrice" />
+
+            <div class="actions">
+                <button type="button" id="prices-save" @onclick="SaveAsync">@PageText.Save</button>
+            </div>
+
+            @if (_message is { } message)
+            {
+                <p id="prices-message" class="@(_messageIsError ? "error" : "ok")">@message</p>
+            }
+        </section>
+    </Settings>
+</FeedFrame>
+
+@code {
+    private string _low = string.Empty;
+    private string _high = string.Empty;
+    private string? _message;
+    private bool _messageIsError;
+
+    // The viewer's culture, for the renders an event from another thread asks for.
+    private readonly ViewerCulture _viewer = new();
+
+    protected override void OnInitialized()
+    {
+        _low = Shown("lowPrice");
+        _high = Shown("highPrice");
+        Feed.Changed += Refresh;
+        Connection.Welcomed += OnWelcomed;
+    }
+
+    public void Dispose()
+    {
+        Feed.Changed -= Refresh;
+        Connection.Welcomed -= OnWelcomed;
+    }
+
+    private void OnWelcomed(TariffWelcome welcome) => Refresh();
+
+    private void Refresh() => _ = InvokeAsync(_viewer.Wrap(StateHasChanged));
+
+    // " (CZK / kWh)" once Gleanvolt has said the currency.
+    private string Unit => Connection.Welcome is { Currency: { Length: > 0 } currency } ? $" ({currency} / kWh)" : string.Empty;
+
+    private string PriceText(decimal? price) =>
+        price is { } value
+            ? value.ToString("0.####", CultureInfo.CurrentCulture) + (Connection.Welcome is { Currency: { Length: > 0 } currency } ? $" {currency} / kWh" : " / kWh")
+            : PageText.OwnersPrice;
+
+    // What the page saved, in the viewer's separator.
+    private string Shown(string name) =>
+        Settings.Get(name).Source == SettingSource.Page && SampleTariff.TryParsePrice(Settings.Get(name).Current, out var price)
+            ? price.ToString(CultureInfo.CurrentCulture)
+            : string.Empty;
+
+    private async Task SaveAsync()
+    {
+        if (!TryRead(_low, out var low) || !TryRead(_high, out var high))
+        {
+            _messageIsError = true;
+            _message = PageText.NotAPrice;
+            return;
+        }
+
+        var kept = Apply("lowPrice", low) & Apply("highPrice", high);
+        _low = low is { } l ? l.ToString(CultureInfo.CurrentCulture) : string.Empty;
+        _high = high is { } h ? h.ToString(CultureInfo.CurrentCulture) : string.Empty;
+        _messageIsError = !kept;
+        _message = kept ? PageText.Saved : PageText.NotKept;
+
+        // Gleanvolt gets the windows now rather than a minute after midnight.
+        if (Connection.IsAttached)
+        {
+            await Connection.PublishNowAsync();
+        }
+    }
+
+    // Empty is no price; anything else must be a number.
+    private static bool TryRead(string text, out decimal? price)
+    {
+        price = null;
+        if (text.Trim().Length == 0)
+        {
+            return true;
+        }
+
+        if (!SampleTariff.TryParsePrice(text, out var value))
+        {
+            return false;
+        }
+
+        price = value;
+        return true;
+    }
+
+    private bool Apply(string name, decimal? price)
+    {
+        if (price is null)
+        {
+            Settings.Get(name).Clear();
+            return true;
+        }
+
+        return Settings.Get(name).Save(price.Value.ToString(CultureInfo.InvariantCulture));
+    }
+}

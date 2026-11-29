@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Forecast" xml:space="preserve"><value>Předpověď</value></data>
+  <data name="ForecastIntro" xml:space="preserve"><value>Vymyšlená předpověď, pokaždé stejná: sedm dní zvonovité křivky od východu do západu slunce s maximem v pravé poledne. Počasí nepředpovídá.</value></data>
+  <data name="PeakInUse" xml:space="preserve"><value>Používané maximum</value></data>
+  <data name="NoForecastYet" xml:space="preserve"><value>zatím nic neodesláno</value></data>
+  <data name="PeakHeading" xml:space="preserve"><value>Maximum</value></data>
+  <data name="PeakIntro" xml:space="preserve"><value>Do jaké výše křivka v pravé poledne vystoupí, ve wattech. Když pole necháte prázdné, použije se 70 % instalovaného výkonu v kWp, který pluginu sdělí Gleanvolt. Gleanvolt odmítne předpověď, jejíž maximum je daleko nad výkonem instalace.</value></data>
+  <data name="Peak" xml:space="preserve"><value>Maximum (W)</value></data>
+  <data name="PeakDefault" xml:space="preserve"><value>70 % instalovaného výkonu v kWp</value></data>
+  <data name="SourcePage" xml:space="preserve"><value>Uloženo tady.</value></data>
+  <data name="SourceDefault" xml:space="preserve"><value>Tady nenastaveno: používá se výchozí hodnota.</value></data>
+  <data name="Save" xml:space="preserve"><value>Uložit</value></data>
+  <data name="Saved" xml:space="preserve"><value>Uloženo. Příští předpověď ho použije.</value></data>
+  <data name="SavedDefault" xml:space="preserve"><value>Uloženo. Příští předpověď použije výchozí hodnotu.</value></data>
+  <data name="NotKept" xml:space="preserve"><value>Používá se, ale nepodařilo se ho uložit: do datového adresáře nelze zapisovat, takže se po restartu zapomene.</value></data>
+  <data name="NotAPeak" xml:space="preserve"><value>Maximum musí být kladné číslo ve wattech, například 3500. Nic se neuložilo.</value></data>
+</root>

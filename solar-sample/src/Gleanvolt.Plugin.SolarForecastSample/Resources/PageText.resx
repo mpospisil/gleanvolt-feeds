@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Forecast" xml:space="preserve"><value>The forecast</value></data>
+  <data name="ForecastIntro" xml:space="preserve"><value>A fake forecast, the same every time: a bell from sunrise to sunset for seven days, peaking at solar noon. It is not a prediction of the weather.</value></data>
+  <data name="PeakInUse" xml:space="preserve"><value>Peak in use</value></data>
+  <data name="NoForecastYet" xml:space="preserve"><value>none sent yet</value></data>
+  <data name="PeakHeading" xml:space="preserve"><value>The peak</value></data>
+  <data name="PeakIntro" xml:space="preserve"><value>How high the curve goes at solar noon, in watts. Leave it empty for 70 % of the installed kWp, which Gleanvolt tells the plugin. Gleanvolt refuses a forecast that peaks far above the installation.</value></data>
+  <data name="Peak" xml:space="preserve"><value>Peak (W)</value></data>
+  <data name="PeakDefault" xml:space="preserve"><value>70 % of the installed kWp</value></data>
+  <data name="SourcePage" xml:space="preserve"><value>Saved here.</value></data>
+  <data name="SourceDefault" xml:space="preserve"><value>Not set here: the default is in use.</value></data>
+  <data name="Save" xml:space="preserve"><value>Save</value></data>
+  <data name="Saved" xml:space="preserve"><value>Saved. The next forecast uses it.</value></data>
+  <data name="SavedDefault" xml:space="preserve"><value>Saved. The next forecast uses the default.</value></data>
+  <data name="NotKept" xml:space="preserve"><value>In use, but it could not be saved: the data directory cannot be written to, so it is forgotten at a restart.</value></data>
+  <data name="NotAPeak" xml:space="preserve"><value>The peak must be a positive number of watts, for example 3500. Nothing was saved.</value></data>
+</root>

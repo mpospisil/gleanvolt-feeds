@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Tariff" xml:space="preserve"><value>The tariff</value></data>
+  <data name="TariffIntro" xml:space="preserve"><value>A fake tariff, the same every time: low from 22:00 to 06:00 and from 13:00 to 15:00, high otherwise, for today and tomorrow in the installation's time zone.</value></data>
+  <data name="Low" xml:space="preserve"><value>Price when low</value></data>
+  <data name="High" xml:space="preserve"><value>Price when high</value></data>
+  <data name="OwnersPrice" xml:space="preserve"><value>the owner's price</value></data>
+  <data name="PricesHeading" xml:space="preserve"><value>The prices</value></data>
+  <data name="PricesIntro" xml:space="preserve"><value>Optional prices per kWh on the windows, in the currency Gleanvolt uses. A price may be negative. Leave one empty and Gleanvolt uses the owner's shared price for those windows.</value></data>
+  <data name="LowPrice" xml:space="preserve"><value>Low tariff price</value></data>
+  <data name="HighPrice" xml:space="preserve"><value>High tariff price</value></data>
+  <data name="Save" xml:space="preserve"><value>Save</value></data>
+  <data name="Saved" xml:space="preserve"><value>Saved. The next tariff sent uses the prices.</value></data>
+  <data name="NotKept" xml:space="preserve"><value>In use, but it could not be saved: the data directory cannot be written to, so it is forgotten at a restart.</value></data>
+  <data name="NotAPrice" xml:space="preserve"><value>A price must be a number, for example 2.1 or -0.5, or empty. Nothing was saved.</value></data>
+</root>

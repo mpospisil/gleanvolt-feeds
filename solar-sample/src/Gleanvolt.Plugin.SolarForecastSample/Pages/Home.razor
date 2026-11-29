@@ -1,0 +1,100 @@
+@page "/"
+@implements IDisposable
+@inject SampleForecast Feed
+@inject PluginSettings Settings
+@inject Gleanvolt.Providers.Client.SolarForecast.SolarForecastProviderConnection Connection
+
+@*
+    The sample's page, shown on Gleanvolt's Settings under Solar forecast: the feed layer's frame (the status, Gleanvolt,
+    when it last sent), the peak in use, and the one setting the sample has. Saving takes effect on the next forecast,
+    and a connected Gleanvolt gets one right away.
+*@
+
+<FeedFrame>
+    <ChildContent>
+        <section>
+            <h2>@PageText.Forecast</h2>
+
+            <p class="muted">@PageText.ForecastIntro</p>
+
+            <dl>
+                <dt>@PageText.PeakInUse</dt>
+                <dd id="peak-in-use">@(Feed.LastPeakWatts is { } peak ? peak.ToString("0", CultureInfo.CurrentCulture) + " W" : PageText.NoForecastYet)</dd>
+            </dl>
+        </section>
+    </ChildContent>
+
+    <Settings>
+        <section>
+            <h2>@PageText.PeakHeading</h2>
+
+            <p class="muted">@PageText.PeakIntro</p>
+
+            <label for="peak-watts">@PageText.Peak</label>
+            <input id="peak-watts" type="text" inputmode="decimal" autocomplete="off" @bind="_text" @bind:event="oninput"
+                   placeholder="@PageText.PeakDefault" />
+
+            <p class="muted" id="peak-source">@(Settings.Get("peakWatts").Source == SettingSource.Page ? PageText.SourcePage : PageText.SourceDefault)</p>
+
+            <div class="actions">
+                <button type="button" id="peak-save" @onclick="SaveAsync">@PageText.Save</button>
+            </div>
+
+            @if (_message is { } message)
+            {
+                <p id="peak-message" class="@(_messageIsError ? "error" : "ok")">@message</p>
+            }
+        </section>
+    </Settings>
+</FeedFrame>
+
+@code {
+    private string _text = string.Empty;
+    private string? _message;
+    private bool _messageIsError;
+
+    // The viewer's culture, for the renders an event from another thread asks for.
+    private readonly ViewerCulture _viewer = new();
+
+    protected override void OnInitialized()
+    {
+        _text = Settings.Get("peakWatts").Source == SettingSource.Page ? Settings.Get("peakWatts").Current ?? string.Empty : string.Empty;
+        Feed.Changed += Refresh;
+    }
+
+    public void Dispose() => Feed.Changed -= Refresh;
+
+    private void Refresh() => _ = InvokeAsync(_viewer.Wrap(StateHasChanged));
+
+    private async Task SaveAsync()
+    {
+        var text = _text.Trim();
+
+        if (text.Length == 0)
+        {
+            Settings.Get("peakWatts").Clear();
+            _messageIsError = false;
+            _message = PageText.SavedDefault;
+        }
+        else if (SampleForecast.TryParsePeak(text, out var watts))
+        {
+            // Kept the same whatever the viewer's separator is.
+            var kept = Settings.Get("peakWatts").Save(watts.ToString("R", CultureInfo.InvariantCulture));
+            _text = watts.ToString("R", CultureInfo.CurrentCulture);
+            _messageIsError = !kept;
+            _message = kept ? PageText.Saved : PageText.NotKept;
+        }
+        else
+        {
+            _messageIsError = true;
+            _message = PageText.NotAPeak;
+            return;
+        }
+
+        // Gleanvolt gets the forecast now rather than at the top of the hour.
+        if (Connection.IsAttached)
+        {
+            await Connection.PublishNowAsync();
+        }
+    }
+}

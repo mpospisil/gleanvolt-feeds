@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Tariff" xml:space="preserve"><value>Tarif</value></data>
+  <data name="TariffIntro" xml:space="preserve"><value>Vymyšlený tarif, pokaždé stejný: nízký od 22:00 do 6:00 a od 13:00 do 15:00, jinak vysoký, na dnešek a zítřek v časovém pásmu instalace.</value></data>
+  <data name="Low" xml:space="preserve"><value>Cena při nízkém tarifu</value></data>
+  <data name="High" xml:space="preserve"><value>Cena při vysokém tarifu</value></data>
+  <data name="OwnersPrice" xml:space="preserve"><value>cena majitele</value></data>
+  <data name="PricesHeading" xml:space="preserve"><value>Ceny</value></data>
+  <data name="PricesIntro" xml:space="preserve"><value>Volitelné ceny za kWh v jednotlivých oknech, v měně, kterou Gleanvolt používá. Cena může být záporná. Když pole necháte prázdné, Gleanvolt pro tato okna použije společnou cenu majitele.</value></data>
+  <data name="LowPrice" xml:space="preserve"><value>Cena nízkého tarifu</value></data>
+  <data name="HighPrice" xml:space="preserve"><value>Cena vysokého tarifu</value></data>
+  <data name="Save" xml:space="preserve"><value>Uložit</value></data>
+  <data name="Saved" xml:space="preserve"><value>Uloženo. Příští odeslaný tarif ceny použije.</value></data>
+  <data name="NotKept" xml:space="preserve"><value>Používá se, ale nepodařilo se ho uložit: do datového adresáře nelze zapisovat, takže se po restartu zapomene.</value></data>
+  <data name="NotAPrice" xml:space="preserve"><value>Cena musí být číslo, například 2,1 nebo -0,5, nebo prázdné pole. Nic se neuložilo.</value></data>
+</root>

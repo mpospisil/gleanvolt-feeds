@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <!-- A sample tariff plugin: the same fake windows every time, with a page for its two prices. A template for a feed plugin; not released. -->
+  <PropertyGroup>
+    <UserSecretsId>gleanvolt-plugin-tariff-sample</UserSecretsId>
+
+    <!-- Blazor's script comes in a pack the SDK adds only when it sees .razor files at restore (see OpenWeather's project). -->
+    <RequiresAspNetWebAssets>true</RequiresAspNetWebAssets>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Gleanvolt.Feeds.Hosting" Version="$(GleanvoltSdkVersion)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Gleanvolt.Plugin.TariffSample.Tests" />
+  </ItemGroup>
+
+</Project>
