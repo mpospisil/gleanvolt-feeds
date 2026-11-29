@@ -1,0 +1,69 @@
+# Gleanvolt feed plugins
+
+The feed plugins for [Gleanvolt](https://github.com/mpospisil/gleanvolt), the solar EV-charging controller. A feed
+plugin is a small program that supplies one kind of data to Gleanvolt: the weather, a solar forecast or an electricity
+tariff. It only supplies data; Gleanvolt does the planning. It has its own page for its settings, such as an API key.
+Open that page from Gleanvolt's Settings → Plugins, or straight at its own address, where Gleanvolt's login is asked
+first. A feed fix ships here, without a Gleanvolt release.
+
+| Plugin | Kind | Service | Image | Page |
+|---|---|---|---|---|
+| [OpenWeather](openweather/README.md) | weather | OpenWeatherMap | `ghcr.io/mpospisil/gleanvolt-plugin-openweather` | 8096 |
+| [Solar forecast sample](solar-sample/README.md) | solar forecast | simulated | not released | 8104 |
+| [Tariff sample](tariff-sample/README.md) | tariff | simulated | not released | 8105 |
+
+Each released plugin runs from its image (`linux/amd64`, `linux/arm64`) or from a self-contained zip (`win-x64`,
+`linux-x64`, `linux-arm64`), and is released on its own: a tag `<name>-v<version>`, such as `openweather-v1.0.0`.
+Gleanvolt 1.3.3 or later.
+
+## Layout: a solution per plugin
+
+Each plugin is a folder of its own, laid out as a plugin in its own repository is:
+
+```
+openweather/
+  Gleanvolt.Plugin.OpenWeather.slnx
+  README.md
+  src/Gleanvolt.Plugin.OpenWeather/      the plugin: Program.cs, Pages/Home.razor
+  tests/Gleanvolt.Plugin.OpenWeather.Tests/
+```
+
+A plugin references only packages from nuget.org: `Gleanvolt.Feeds.Hosting` (the host, the page, the settings) and,
+for its tests, `Gleanvolt.Providers.Testing`. Nothing is shared between the folders but `Directory.Build.props`,
+`Directory.Build.targets` and `NuGet.config`, so any one of them can be lifted into a repository of its own unchanged,
+with those files beside it.
+
+A plugin's page texts live in `Resources/PageText.resx` (English, the neutral file) and `Resources/PageText.cs.resx`
+(Czech) under its `src` folder. The root `Directory.Build.targets` generates an internal `PageText` class from the
+neutral file, so a missing key is a compile error. A language the plugin lacks falls back to English.
+
+## Your own feed, in your own repository
+
+You don't need this repository to add another feed. Start a repository with a folder like the samples here
+([solar forecast](solar-sample/README.md), [tariff](tariff-sample/README.md)), and follow the
+[Gleanvolt.Feeds.Hosting README](https://github.com/mpospisil/gleanvolt/blob/main/src/Gleanvolt.Feeds.Hosting/README.md).
+Gleanvolt takes any feed plugin the owner accepts; the owner runs it. The contract is in Gleanvolt's
+[docs/PROVIDERS.md](https://github.com/mpospisil/gleanvolt/blob/main/docs/PROVIDERS.md).
+
+## Building
+
+```sh
+dotnet test openweather/Gleanvolt.Plugin.OpenWeather.slnx    # one plugin
+dotnet test Gleanvolt.Feeds.slnx                             # every plugin
+```
+
+The packages come from nuget.org (`GleanvoltSdkVersion` in `Directory.Build.props`). To build against ones not
+released yet, pack them from Gleanvolt's source into `artifacts/feed/`, which `NuGet.config` also reads:
+
+```sh
+cd ../gleanvolt
+for p in Gleanvolt.Providers.Contracts Gleanvolt.Providers.Client Gleanvolt.Providers.Testing Gleanvolt.Plugins.Hosting Gleanvolt.Chargers.Hosting Gleanvolt.Cars.Hosting Gleanvolt.Feeds.Hosting Gleanvolt.Modbus; do
+  dotnet pack src/$p -c Release -p:BuildNumber=3 -p:VersionSuffix=preview.7 -o ../gleanvolt-feeds/artifacts/feed
+done
+```
+
+An image, from the repository root: `docker build -f docker/Dockerfile --build-arg PLUGIN=OpenWeather --build-arg PORT=8096 .`
+
+## Licence
+
+MIT (`LICENSE`). Third-party components: `THIRD-PARTY-NOTICES.md`.
