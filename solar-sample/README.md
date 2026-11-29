@@ -12,13 +12,13 @@ It is a template: a real forecast plugin (Solcast, say) starts from `SampleForec
 `ISolarForecastSource.GetForecastAsync` and creates its host with `FeedPluginHost.CreateSolarForecastBuilder`. It is
 not released: no image, no package.
 
-> **Not for a live installation.** With *External* selected under *Solar forecast*, Gleanvolt plans on this forecast:
+> **Not for a live installation.** With *A plugin* chosen under *Solar forecast*, Gleanvolt plans on this forecast:
 > Forecasted and Targeted charge the car by a fake sunny week. Use a test installation, or switch back to Solcast
 > afterwards.
 
 ## Run it
 
-1. In Gleanvolt, open **Settings → Solar forecast** and choose **External**.
+1. In Gleanvolt, open **Settings → Forecast & prices**, and under **Solar forecast** choose **A plugin**.
 2. Run the sample from this folder:
 
    ```sh

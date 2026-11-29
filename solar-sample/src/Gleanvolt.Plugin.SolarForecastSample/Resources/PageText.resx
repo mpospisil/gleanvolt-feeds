@@ -13,6 +13,7 @@
   <data name="Peak" xml:space="preserve"><value>Peak (W)</value></data>
   <data name="PeakDefault" xml:space="preserve"><value>70 % of the installed kWp</value></data>
   <data name="SourcePage" xml:space="preserve"><value>Saved here.</value></data>
+  <data name="SourceConfiguration" xml:space="preserve"><value>Set in the configuration (SolarForecastSample:PeakWatts).</value></data>
   <data name="SourceDefault" xml:space="preserve"><value>Not set here: the default is in use.</value></data>
   <data name="Save" xml:space="preserve"><value>Save</value></data>
   <data name="Saved" xml:space="preserve"><value>Saved. The next forecast uses it.</value></data>

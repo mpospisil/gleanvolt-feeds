@@ -15,6 +15,6 @@
   <data name="HighPrice" xml:space="preserve"><value>High tariff price</value></data>
   <data name="Save" xml:space="preserve"><value>Save</value></data>
   <data name="Saved" xml:space="preserve"><value>Saved. The next tariff sent uses the prices.</value></data>
-  <data name="NotKept" xml:space="preserve"><value>In use, but it could not be saved: the data directory cannot be written to, so it is forgotten at a restart.</value></data>
+  <data name="NotKept" xml:space="preserve"><value>In use, but they could not be saved: the data directory cannot be written to, so they are forgotten at a restart.</value></data>
   <data name="NotAPrice" xml:space="preserve"><value>A price must be a number, for example 2.1 or -0.5, or empty. Nothing was saved.</value></data>
 </root>

@@ -11,13 +11,13 @@ It is a template: a real tariff plugin (a spot-price feed, say) starts from `Sam
 `ITariffSource.GetTariffAsync` and creates its host with `FeedPluginHost.CreateTariffBuilder`. It is not released:
 no image, no package.
 
-> **Not for a live installation.** With *External* selected under *Tariff*, Gleanvolt acts on these windows: *low
+> **Not for a live installation.** With *A plugin* chosen under *Tariff*, Gleanvolt acts on these windows: *low
 > tariff only* in Fast and SolarGrid, and Targeted's low-tariff option, follow a fake tariff. Use a test
 > installation, or switch back to your real tariff afterwards.
 
 ## Run it
 
-1. In Gleanvolt, open **Settings → Tariff** and choose **External**.
+1. In Gleanvolt, open **Settings → Forecast & prices**, and under **Tariff** choose **A plugin**.
 2. Run the sample from this folder:
 
    ```sh

@@ -10,3 +10,5 @@ licences ask for, in the source tree, in the images and in the release zips alik
 |---|---|---|
 | [Gleanvolt.Feeds.Hosting, Gleanvolt.Plugins.Hosting, Gleanvolt.Providers.Contracts, Gleanvolt.Providers.Client](https://github.com/mpospisil/gleanvolt) | MIT | 2026 Martin Pospisil |
 | ASP.NET Core SignalR client, Microsoft.Extensions.* | MIT | .NET Foundation and Contributors |
+| System.Security.Cryptography.ProtectedData | MIT | .NET Foundation and Contributors |
+| The .NET and ASP.NET Core runtimes, bundled in the self-contained release zips | MIT | .NET Foundation and Contributors |

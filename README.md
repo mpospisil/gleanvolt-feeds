@@ -29,7 +29,7 @@ openweather/
 ```
 
 A plugin references only packages from nuget.org: `Gleanvolt.Feeds.Hosting` (the host, the page, the settings) and,
-for its tests, `Gleanvolt.Providers.Testing`. Nothing is shared between the folders but `Directory.Build.props`,
+for its tests, xUnit, bUnit and `Microsoft.Extensions.TimeProvider.Testing` (the tests build the host in process, so they need no other Gleanvolt package). Nothing is shared between the folders but `Directory.Build.props`,
 `Directory.Build.targets` and `NuGet.config`, so any one of them can be lifted into a repository of its own unchanged,
 with those files beside it.
 
@@ -58,7 +58,7 @@ released yet, pack them from Gleanvolt's source into `artifacts/feed/`, which `N
 ```sh
 cd ../gleanvolt
 for p in Gleanvolt.Providers.Contracts Gleanvolt.Providers.Client Gleanvolt.Providers.Testing Gleanvolt.Plugins.Hosting Gleanvolt.Chargers.Hosting Gleanvolt.Cars.Hosting Gleanvolt.Feeds.Hosting Gleanvolt.Modbus; do
-  dotnet pack src/$p -c Release -p:BuildNumber=3 -p:VersionSuffix=preview.7 -o ../gleanvolt-feeds/artifacts/feed
+  dotnet pack src/$p -c Release -p:BuildNumber=3 -p:VersionSuffix=preview.7 -p:ContinuousIntegrationBuild=true -o ../gleanvolt-feeds/artifacts/feed
 done
 ```
 

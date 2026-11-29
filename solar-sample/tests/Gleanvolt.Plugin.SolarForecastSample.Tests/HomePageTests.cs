@@ -63,4 +63,23 @@ public sealed class HomePageTests : BunitContext
         var data = await feed.GetForecastAsync(new PvSite(50.08, 14.42, 5, 180, 35, "Europe/Prague"), CancellationToken.None);
         Assert.InRange(data.Periods.Max(period => period.PowerWatts), 1900, 2000);
     }
+
+    [Fact]
+    public void ThePageSaysWhenThePeakComesFromTheConfiguration()
+    {
+        var plugin = new PluginInfo("solar-forecast-sample", "Solar forecast sample", "SolarForecastSample", 8104) { PageAssembly = typeof(SampleForecast).Assembly };
+        var builder = FeedPluginHost.CreateSolarForecastBuilder<SampleForecast>(
+            [$"--DataDirectory={_directory}-config", "--Urls=http://127.0.0.1:0", "--SolarForecastSample:PeakWatts=1500"], plugin);
+        using var host = builder.Build();
+        using var context = new BunitContext();
+        context.Services.AddFallbackServiceProvider(host.Services);
+
+        var page = context.Render<Home>();
+
+        Assert.Contains("Set in the configuration (SolarForecastSample:PeakWatts).", page.Find("#peak-source").TextContent, StringComparison.Ordinal);
+        if (Directory.Exists(_directory + "-config"))
+        {
+            Directory.Delete(_directory + "-config", recursive: true);
+        }
+    }
 }

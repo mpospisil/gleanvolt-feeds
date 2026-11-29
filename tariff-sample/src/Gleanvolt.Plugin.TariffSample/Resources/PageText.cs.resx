@@ -15,6 +15,6 @@
   <data name="HighPrice" xml:space="preserve"><value>Cena vysokého tarifu</value></data>
   <data name="Save" xml:space="preserve"><value>Uložit</value></data>
   <data name="Saved" xml:space="preserve"><value>Uloženo. Příští odeslaný tarif ceny použije.</value></data>
-  <data name="NotKept" xml:space="preserve"><value>Používá se, ale nepodařilo se ho uložit: do datového adresáře nelze zapisovat, takže se po restartu zapomene.</value></data>
+  <data name="NotKept" xml:space="preserve"><value>Používají se, ale nepodařilo se je uložit: do datového adresáře nelze zapisovat, takže se po restartu zapomenou.</value></data>
   <data name="NotAPrice" xml:space="preserve"><value>Cena musí být číslo, například 2,1 nebo -0,5, nebo prázdné pole. Nic se neuložilo.</value></data>
 </root>

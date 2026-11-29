@@ -13,6 +13,7 @@
   <data name="Peak" xml:space="preserve"><value>Maximum (W)</value></data>
   <data name="PeakDefault" xml:space="preserve"><value>70 % instalovaného výkonu v kWp</value></data>
   <data name="SourcePage" xml:space="preserve"><value>Uloženo tady.</value></data>
+  <data name="SourceConfiguration" xml:space="preserve"><value>Nastaveno v konfiguraci (SolarForecastSample:PeakWatts).</value></data>
   <data name="SourceDefault" xml:space="preserve"><value>Tady nenastaveno: používá se výchozí hodnota.</value></data>
   <data name="Save" xml:space="preserve"><value>Uložit</value></data>
   <data name="Saved" xml:space="preserve"><value>Uloženo. Příští předpověď ho použije.</value></data>

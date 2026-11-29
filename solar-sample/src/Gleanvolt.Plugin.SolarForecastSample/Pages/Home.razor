@@ -34,7 +34,7 @@
             <input id="peak-watts" type="text" inputmode="decimal" autocomplete="off" @bind="_text" @bind:event="oninput"
                    placeholder="@PageText.PeakDefault" />
 
-            <p class="muted" id="peak-source">@(Settings.Get("peakWatts").Source == SettingSource.Page ? PageText.SourcePage : PageText.SourceDefault)</p>
+            <p class="muted" id="peak-source">@(Settings.Get("peakWatts").Source switch { SettingSource.Page => PageText.SourcePage, SettingSource.Configuration => PageText.SourceConfiguration, _ => PageText.SourceDefault })</p>
 
             <div class="actions">
                 <button type="button" id="peak-save" @onclick="SaveAsync">@PageText.Save</button>

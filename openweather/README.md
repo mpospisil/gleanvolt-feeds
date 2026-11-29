@@ -28,7 +28,7 @@ the layer every feed plugin shares. Released from this repository with a tag `op
   a clock: Gleanvolt's next request is the next try.
 
 Its page shows the plugin's status, whether Gleanvolt is connected and when the plugin last sent to it, the site
-Gleanvolt gave it, the last reading, and the key: enter it, **Save and check** (one call), or **Remove** it. The key is
+Gleanvolt gave it, the last reading, and the key: enter it, **Save and check** (an accepted key also publishes a reading at once, a second call), or **Remove** it. The key is
 never shown back. The page is in English and Czech, in the language Gleanvolt opens it with.
 
 ## Run it
