@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/Gleanvolt.Plugin.OpenWeather/Gleanvolt.Plugin.OpenWeather.csproj" />
+  <Project Path="tests/Gleanvolt.Plugin.OpenWeather.Tests/Gleanvolt.Plugin.OpenWeather.Tests.csproj" />
+</Solution>

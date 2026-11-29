@@ -13,7 +13,7 @@ first. A feed fix ships here, without a Gleanvolt release.
 | [Tariff sample](tariff-sample/README.md) | tariff | simulated | not released | 8105 |
 
 Each released plugin runs from its image (`linux/amd64`, `linux/arm64`) or from a self-contained zip (`win-x64`,
-`linux-x64`, `linux-arm64`), and is released on its own: a tag `<name>-v<version>`, such as `openweather-v1.0.0`.
+`linux-x64`, `linux-arm64`), and is released on its own: a tag `<name>-v<version>`, such as `openweather-v1.4.0`.
 Gleanvolt 1.3.3 or later.
 
 ## Layout: a solution per plugin

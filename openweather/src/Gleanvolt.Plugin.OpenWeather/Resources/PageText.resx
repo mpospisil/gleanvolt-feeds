@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="NoKey" xml:space="preserve"><value>There is no OpenWeatherMap key: enter one on this page.</value></data>
+  <data name="NoLocation" xml:space="preserve"><value>Gleanvolt has no location for the site: enter the latitude and longitude on Gleanvolt's Settings.</value></data>
+  <data name="KeyRefused" xml:space="preserve"><value>OpenWeatherMap refused the key. A new key can take a couple of hours to start working; otherwise enter the right one on this page.</value></data>
+  <data name="RateLimited" xml:space="preserve"><value>OpenWeatherMap is limiting calls; the plugin asks again at the next request.</value></data>
+  <data name="Unreachable" xml:space="preserve"><value>OpenWeatherMap could not be reached: {0}</value></data>
+  <data name="ServiceChanged" xml:space="preserve"><value>OpenWeatherMap answered in a way the plugin doesn't understand: it may need an update.</value></data>
+  <data name="Site" xml:space="preserve"><value>The site</value></data>
+  <data name="SiteFromGleanvolt" xml:space="preserve"><value>Gleanvolt tells the plugin where the site is when it connects.</value></data>
+  <data name="Location" xml:space="preserve"><value>Location</value></data>
+  <data name="NotConnected" xml:space="preserve"><value>not connected to Gleanvolt yet</value></data>
+  <data name="NoLocationShort" xml:space="preserve"><value>not set in Gleanvolt</value></data>
+  <data name="LastReading" xml:space="preserve"><value>The last reading</value></data>
+  <data name="NoReadingYet" xml:space="preserve"><value>No reading yet. Gleanvolt asks when a charging session opens and when it closes.</value></data>
+  <data name="Conditions" xml:space="preserve"><value>Conditions</value></data>
+  <data name="Temperature" xml:space="preserve"><value>Temperature</value></data>
+  <data name="Clouds" xml:space="preserve"><value>Cloud cover</value></data>
+  <data name="Humidity" xml:space="preserve"><value>Humidity</value></data>
+  <data name="Pressure" xml:space="preserve"><value>Pressure</value></data>
+  <data name="Visibility" xml:space="preserve"><value>Visibility</value></data>
+  <data name="Daylight" xml:space="preserve"><value>Sunrise – sunset</value></data>
+  <data name="Observed" xml:space="preserve"><value>Observed by OpenWeatherMap</value></data>
+  <data name="Asked" xml:space="preserve"><value>Asked</value></data>
+  <data name="NotSaid" xml:space="preserve"><value>not said</value></data>
+  <data name="KeyHeading" xml:space="preserve"><value>The OpenWeatherMap key</value></data>
+  <data name="KeyIntro" xml:space="preserve"><value>The weather comes from a free OpenWeatherMap account: create a key under API keys on openweathermap.org. Saving checks the key with one call; the free plan allows a thousand a day.</value></data>
+  <data name="ApiKey" xml:space="preserve"><value>API key</value></data>
+  <data name="KeySaved" xml:space="preserve"><value>Saved. Leave empty to keep it.</value></data>
+  <data name="KeyNotSet" xml:space="preserve"><value>not set</value></data>
+  <data name="SaveAndCheck" xml:space="preserve"><value>Save and check</value></data>
+  <data name="Checking" xml:space="preserve"><value>Checking…</value></data>
+  <data name="Remove" xml:space="preserve"><value>Remove</value></data>
+  <data name="SourcePage" xml:space="preserve"><value>Saved here.</value></data>
+  <data name="SourceEnvironment" xml:space="preserve"><value>From the plugin's configuration (OpenWeather:ApiKey). A key saved here overrides it.</value></data>
+  <data name="SourceNone" xml:space="preserve"><value>No key.</value></data>
+  <data name="KeptAs" xml:space="preserve"><value>Kept as {0}.</value></data>
+  <data name="KeptEncrypted" xml:space="preserve"><value>a file encrypted for this user (DPAPI)</value></data>
+  <data name="KeptOwnerOnly" xml:space="preserve"><value>a file only the plugin's user can read (0600), not encrypted</value></data>
+  <data name="KeyAccepted" xml:space="preserve"><value>Saved. OpenWeatherMap accepted the key.</value></data>
+  <data name="KeyRefusedOnSave" xml:space="preserve"><value>Saved, but OpenWeatherMap refused the key. A new key can take a couple of hours to start working.</value></data>
+  <data name="KeyCheckFailed" xml:space="preserve"><value>Saved, but OpenWeatherMap could not be reached to check it.</value></data>
+  <data name="KeyNotKept" xml:space="preserve"><value>In use, but it could not be saved: the data directory is not writable, and a restart will forget it.</value></data>
+  <data name="KeyRemovedEnvironment" xml:space="preserve"><value>Removed. The key from the plugin's configuration is in use again.</value></data>
+  <data name="KeyRemovedNone" xml:space="preserve"><value>Removed. There is no key now.</value></data>
+</root>

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="NoKey" xml:space="preserve"><value>Chybí klíč OpenWeatherMap: zadejte ho na této stránce.</value></data>
+  <data name="NoLocation" xml:space="preserve"><value>Gleanvolt nemá polohu instalace: zadejte zeměpisnou šířku a délku v Nastavení Gleanvoltu.</value></data>
+  <data name="KeyRefused" xml:space="preserve"><value>OpenWeatherMap klíč odmítl. Než nový klíč začne fungovat, může to trvat několik hodin; jinak na této stránce zadejte správný.</value></data>
+  <data name="RateLimited" xml:space="preserve"><value>OpenWeatherMap omezuje počet dotazů; plugin se zeptá znovu při dalším požadavku.</value></data>
+  <data name="Unreachable" xml:space="preserve"><value>OpenWeatherMap není dostupný: {0}</value></data>
+  <data name="ServiceChanged" xml:space="preserve"><value>OpenWeatherMap odpověděl způsobem, kterému plugin nerozumí: možná potřebuje aktualizaci.</value></data>
+  <data name="Site" xml:space="preserve"><value>Instalace</value></data>
+  <data name="SiteFromGleanvolt" xml:space="preserve"><value>Gleanvolt pluginu sdělí polohu instalace, když se připojí.</value></data>
+  <data name="Location" xml:space="preserve"><value>Poloha</value></data>
+  <data name="NotConnected" xml:space="preserve"><value>zatím nepřipojeno ke Gleanvoltu</value></data>
+  <data name="NoLocationShort" xml:space="preserve"><value>v Gleanvoltu nezadaná</value></data>
+  <data name="LastReading" xml:space="preserve"><value>Poslední údaje</value></data>
+  <data name="NoReadingYet" xml:space="preserve"><value>Zatím žádné údaje. Gleanvolt se ptá, když nabíjení začne a když skončí.</value></data>
+  <data name="Conditions" xml:space="preserve"><value>Počasí</value></data>
+  <data name="Temperature" xml:space="preserve"><value>Teplota</value></data>
+  <data name="Clouds" xml:space="preserve"><value>Oblačnost</value></data>
+  <data name="Humidity" xml:space="preserve"><value>Vlhkost</value></data>
+  <data name="Pressure" xml:space="preserve"><value>Tlak</value></data>
+  <data name="Visibility" xml:space="preserve"><value>Viditelnost</value></data>
+  <data name="Daylight" xml:space="preserve"><value>Východ – západ slunce</value></data>
+  <data name="Observed" xml:space="preserve"><value>Pozorováno OpenWeatherMap</value></data>
+  <data name="Asked" xml:space="preserve"><value>Dotázáno</value></data>
+  <data name="NotSaid" xml:space="preserve"><value>neuvedeno</value></data>
+  <data name="KeyHeading" xml:space="preserve"><value>Klíč OpenWeatherMap</value></data>
+  <data name="KeyIntro" xml:space="preserve"><value>Počasí pochází z bezplatného účtu OpenWeatherMap: klíč vytvoříte v sekci API keys na openweathermap.org. Uložení ověří klíč jedním dotazem; bezplatný tarif jich dovoluje tisíc denně.</value></data>
+  <data name="ApiKey" xml:space="preserve"><value>Klíč API</value></data>
+  <data name="KeySaved" xml:space="preserve"><value>Uloženo. Nechte prázdné, pokud ho nechcete měnit.</value></data>
+  <data name="KeyNotSet" xml:space="preserve"><value>nezadán</value></data>
+  <data name="SaveAndCheck" xml:space="preserve"><value>Uložit a ověřit</value></data>
+  <data name="Checking" xml:space="preserve"><value>Ověřuje se…</value></data>
+  <data name="Remove" xml:space="preserve"><value>Odstranit</value></data>
+  <data name="SourcePage" xml:space="preserve"><value>Uloženo tady.</value></data>
+  <data name="SourceEnvironment" xml:space="preserve"><value>Z konfigurace pluginu (OpenWeather:ApiKey). Klíč uložený tady má přednost.</value></data>
+  <data name="SourceNone" xml:space="preserve"><value>Žádný klíč.</value></data>
+  <data name="KeptAs" xml:space="preserve"><value>Uloženo jako {0}.</value></data>
+  <data name="KeptEncrypted" xml:space="preserve"><value>soubor zašifrovaný pro tohoto uživatele (DPAPI)</value></data>
+  <data name="KeptOwnerOnly" xml:space="preserve"><value>soubor, který může číst jen uživatel pluginu (0600), nešifrovaný</value></data>
+  <data name="KeyAccepted" xml:space="preserve"><value>Uloženo. OpenWeatherMap klíč přijal.</value></data>
+  <data name="KeyRefusedOnSave" xml:space="preserve"><value>Uloženo, ale OpenWeatherMap klíč odmítl. Než nový klíč začne fungovat, může to trvat několik hodin.</value></data>
+  <data name="KeyCheckFailed" xml:space="preserve"><value>Uloženo, ale OpenWeatherMap není dostupný, takže klíč nešlo ověřit.</value></data>
+  <data name="KeyNotKept" xml:space="preserve"><value>Používá se, ale nepodařilo se ho uložit: do datového adresáře nelze zapisovat a po restartu se zapomene.</value></data>
+  <data name="KeyRemovedEnvironment" xml:space="preserve"><value>Odstraněno. Znovu se používá klíč z konfigurace pluginu.</value></data>
+  <data name="KeyRemovedNone" xml:space="preserve"><value>Odstraněno. Teď není zadaný žádný klíč.</value></data>
+</root>

@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 #
 # One feed plugin's image: ghcr.io/mpospisil/gleanvolt-plugin-<name>, built for linux/amd64 and linux/arm64 by
-# .github/workflows/release.yml from a tag such as openweather-v1.0.0. Cross-compiled, so an amd64 machine builds the Pi's
+# .github/workflows/release.yml from a tag such as openweather-v1.4.0. Cross-compiled, so an amd64 machine builds the Pi's
 # arm64 image at native speed:
 #
 #   docker build --platform linux/arm64 -f docker/Dockerfile \

@@ -1,6 +1,6 @@
 name: Release
 
-# One plugin, from a tag of its own: openweather-v1.0.0. A feed fix ships without a Gleanvolt release, and one plugin's
+# One plugin, from a tag of its own: openweather-v1.4.0. A feed fix ships without a Gleanvolt release, and one plugin's
 # release ships nothing of the others. Only the plugins in plugins.json are released; the samples are not.
 #
 #   test      the plugin's own solution (<name>/Gleanvolt.Plugin.<Project>.slnx), before anything gets a version number
