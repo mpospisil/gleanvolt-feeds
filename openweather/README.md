@@ -79,8 +79,7 @@ winget install MartinPospisil.Gleanvolt.Plugin.OpenWeather
 ```
 
 Then run `gleanvolt-plugin-openweather` in a terminal. It stops when the window closes. It keeps its settings in a `data`
-folder in the directory it is started from, so start it from the same folder each time, or pass
-`--DataDirectory=<path>`. winget has it once the plugin's first submission is accepted; until then use the zip.
+folder beside the program, wherever it is started from, or wherever `--DataDirectory=<path>` points. winget has it once the plugin's first submission is accepted; until then use the zip.
 
 **From a zip** (`win-x64`, `linux-x64`, `linux-arm64`): unpack
 `gleanvolt-plugin-openweather-<version>-<platform>.zip` (one folder named for the platform, such as `linux-arm64/`) and
