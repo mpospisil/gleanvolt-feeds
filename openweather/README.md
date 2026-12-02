@@ -55,9 +55,36 @@ no longer shares Gleanvolt's `localhost`.
 The compose service is `gleanvolt-plugin-openweather` under the `openweather` profile, its data in
 `plugins/openweather`.
 
+**Debian, Ubuntu, Raspberry Pi OS (.deb):**
+
+```sh
+curl -fsSL https://github.com/mpospisil/gleanvolt-plugin-release/releases/latest/download/install.sh | sudo sh -s openweather
+```
+
+This installs the newest `gleanvolt-plugin-openweather` package and starts its systemd service at once (amd64 and arm64). Run
+it again to upgrade. Without the one-liner, download `gleanvolt-plugin-openweather_<version>_arm64.deb` (or `amd64`) from the
+[releases](https://github.com/mpospisil/gleanvolt-feeds/releases) and run `sudo apt install ./gleanvolt-plugin-openweather_<version>_arm64.deb`.
+
+The page is on port 8096. The service then waits to be accepted under Gleanvolt's **Settings → Plugins**.
+Settings are in `/etc/gleanvolt-plugin-openweather/plugin.env`; the detected page address is in `page-url.env` beside it, and
+`plugin.env` overrides it. The API key is entered on the plugin's own page, never in `plugin.env`. Data is in `/var/lib/gleanvolt-plugin-openweather`. Check it with
+`systemctl status gleanvolt-plugin-openweather` and `journalctl -u gleanvolt-plugin-openweather`.
+
+`install.sh` refuses while a Docker copy of `openweather` itself is running; other feed plugins run side by side with it.
+
+**Windows (winget):**
+
+```sh
+winget install MartinPospisil.Gleanvolt.Plugin.OpenWeather
+```
+
+Then run `gleanvolt-plugin-openweather` in a terminal. It stops when the window closes. It keeps its settings in a `data`
+folder in the directory it is started from, so start it from the same folder each time, or pass
+`--DataDirectory=<path>`. winget has it once the plugin's first submission is accepted; until then use the zip.
+
 **From a zip** (`win-x64`, `linux-x64`, `linux-arm64`): unpack
-`gleanvolt-plugin-openweather-<version>-<platform>.zip` and run `Gleanvolt.Plugin.OpenWeather` (`.exe` on Windows) in
-its folder, which then holds `data/`. It listens on `localhost` only; for another device add
+`gleanvolt-plugin-openweather-<version>-<platform>.zip` (one folder named for the platform, such as `linux-arm64/`) and
+run `Gleanvolt.Plugin.OpenWeather` (`.exe` on Windows) from inside it, which then holds `data/`. It listens on `localhost` only; for another device add
 `--Urls=http://0.0.0.0:8096` and allow it through the firewall.
 
 **Open the page** from Gleanvolt's **Settings → Weather**, where it is in a frame, or from **Settings → Plugins**. Opened

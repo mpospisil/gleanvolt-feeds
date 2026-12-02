@@ -12,9 +12,10 @@ first. A feed fix ships here, without a Gleanvolt release.
 | [Solar forecast sample](solar-sample/README.md) | solar forecast | simulated | not released | 8104 |
 | [Tariff sample](tariff-sample/README.md) | tariff | simulated | not released | 8105 |
 
-Each released plugin runs from its image (`linux/amd64`, `linux/arm64`) or from a self-contained zip (`win-x64`,
-`linux-x64`, `linux-arm64`), and is released on its own: a tag `<name>-v<version>`, such as `openweather-v1.4.0`.
-Gleanvolt 1.3.3 or later.
+Each released plugin is released on its own, by a tag `<name>-v<version>` such as `openweather-v1.4.0`, through
+[gleanvolt-plugin-release](https://github.com/mpospisil/gleanvolt-plugin-release), as an image (`linux/amd64`,
+`linux/arm64`), a `.deb` (amd64, arm64), a winget package and a self-contained zip (`win-x64`, `linux-x64`,
+`linux-arm64`). Each folder's README says how to run it. Gleanvolt 1.3.3 or later.
 
 ## Layout: a solution per plugin
 
@@ -63,6 +64,20 @@ done
 ```
 
 An image, from the repository root: `docker build -f docker/Dockerfile --build-arg PLUGIN=OpenWeather --build-arg PORT=8096 .`
+
+## Releasing
+
+Push a tag `<name>-v<version>`, such as `openweather-v1.4.1`. To try everything without publishing:
+
+```sh
+gh workflow run release.yml -f tag=<name>-v<version> -f dry-run=true
+```
+
+A dry run builds the branch it is dispatched on; the tag only names the plugin and version, so it need not exist yet.
+A dispatch without `dry-run` rebuilds the existing tag.
+
+The secrets are `RELEASE_TAG_TOKEN` and `WINGET_TOKEN`. A plugin goes on winget once its first manual submission is
+merged and `"winget": true` is set in its row of `plugins.json`.
 
 ## Licence
 
