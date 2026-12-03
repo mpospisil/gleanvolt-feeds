@@ -10,12 +10,11 @@
     <Copyright>Copyright (c) 2026 Martin Pospisil</Copyright>
 
     <!--
-      The Gleanvolt SDK every plugin is built on, from nuget.org. 1.3.3-preview.8 is the first with
-      Gleanvolt.Feeds.Hosting, the feed layer, on the shared Gleanvolt.Plugins.Hosting. preview.9 (gleanvolt's main at
-      f15cb2a9): a single-file plugin runs from its install directory through WinGet's Links\ shim (#498). preview.10 (gleanvolt's main at 7c83a623): the page's requests are no longer logged (#503). Move to the
-      release that follows it.
+      The Gleanvolt SDK every plugin is built on, from nuget.org. 1.4.0 is the first release with what these plugins
+      use, all first tried as 1.3.3 previews: Gleanvolt.Feeds.Hosting, the feed layer, on the shared
+      Gleanvolt.Plugins.Hosting; the run from WinGet's Links\ shim (#498); and the unlogged page requests (#503).
     -->
-    <GleanvoltSdkVersion>1.3.3-preview.10</GleanvoltSdkVersion>
+    <GleanvoltSdkVersion>1.4.0</GleanvoltSdkVersion>
 
     <!-- A plugin's own version: 0.0.0-dev in a plain build; the release workflow passes the tag's. -->
     <Version Condition="'$(Version)' == ''">0.0.0-dev</Version>
