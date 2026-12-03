@@ -11,7 +11,7 @@ reads it.
 It began in Gleanvolt's repository as a copy of the built-in integration (gleanvolt#424) and now runs on
 [`Gleanvolt.Feeds.Hosting`](https://github.com/mpospisil/gleanvolt/blob/main/src/Gleanvolt.Feeds.Hosting/README.md),
 the layer every feed plugin shares. Released from this repository with a tag `openweather-v<version>`: an image,
-`ghcr.io/mpospisil/gleanvolt-plugin-openweather`, and a zip per platform. Gleanvolt 1.3.3 or later.
+`ghcr.io/mpospisil/gleanvolt-plugin-openweather`, and a zip per platform. Gleanvolt 1.4.0 or later.
 
 > **Run it with A plugin chosen** under **Weather** on Gleanvolt's Settings. Enter the key on this plugin's page, or
 > pass it as `OPENWEATHER_API_KEY` (Gleanvolt's compose file falls back to the old `WEATHER_API_KEY`).
