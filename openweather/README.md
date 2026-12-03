@@ -68,7 +68,8 @@ it again to upgrade. Without the one-liner, download `gleanvolt-plugin-openweath
 The page is on port 8096. The service then waits to be accepted under Gleanvolt's **Settings → Plugins**.
 Settings are in `/etc/gleanvolt-plugin-openweather/plugin.env`; the detected page address is in `page-url.env` beside it, and
 `plugin.env` overrides it. The API key is entered on the plugin's own page, not in `plugin.env`. Data is in `/var/lib/gleanvolt-plugin-openweather`. Check it with
-`systemctl status gleanvolt-plugin-openweather` and `journalctl -u gleanvolt-plugin-openweather`.
+`systemctl status gleanvolt-plugin-openweather` and `journalctl -u gleanvolt-plugin-openweather`. The page's own requests aren't logged; to log them too, add
+`Logging__LogLevel__Microsoft=Information` to `plugin.env` and restart the service.
 
 `install.sh` refuses while a Docker copy of `openweather` itself is running; other feed plugins run side by side with it.
 
