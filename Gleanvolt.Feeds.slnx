@@ -8,6 +8,10 @@
     <Project Path="solar-sample/src/Gleanvolt.Plugin.SolarForecastSample/Gleanvolt.Plugin.SolarForecastSample.csproj" />
     <Project Path="solar-sample/tests/Gleanvolt.Plugin.SolarForecastSample.Tests/Gleanvolt.Plugin.SolarForecastSample.Tests.csproj" />
   </Folder>
+  <Folder Name="/spotovky/">
+    <Project Path="spotovky/src/Gleanvolt.Plugin.Spotovky/Gleanvolt.Plugin.Spotovky.csproj" />
+    <Project Path="spotovky/tests/Gleanvolt.Plugin.Spotovky.Tests/Gleanvolt.Plugin.Spotovky.Tests.csproj" />
+  </Folder>
   <Folder Name="/tariff-sample/">
     <Project Path="tariff-sample/src/Gleanvolt.Plugin.TariffSample/Gleanvolt.Plugin.TariffSample.csproj" />
     <Project Path="tariff-sample/tests/Gleanvolt.Plugin.TariffSample.Tests/Gleanvolt.Plugin.TariffSample.Tests.csproj" />
