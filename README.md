@@ -60,7 +60,7 @@ released yet, pack them from Gleanvolt's source into `artifacts/feed/`, which `N
 ```sh
 cd ../gleanvolt
 for p in Gleanvolt.Providers.Contracts Gleanvolt.Providers.Client Gleanvolt.Providers.Testing Gleanvolt.Plugins.Hosting Gleanvolt.Chargers.Hosting Gleanvolt.Cars.Hosting Gleanvolt.Feeds.Hosting Gleanvolt.Modbus; do
-  dotnet pack src/$p -c Release -p:BuildNumber=0 -p:VersionSuffix=preview.1 -p:ContinuousIntegrationBuild=true -o ../gleanvolt-feeds/artifacts/feed
+  dotnet pack src/$p -c Release -p:BuildNumber=0 -p:VersionSuffix=preview.2 -p:ContinuousIntegrationBuild=true -o ../gleanvolt-feeds/artifacts/feed
 done
 ```
 

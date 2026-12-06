@@ -10,11 +10,12 @@
     <Copyright>Copyright (c) 2026 Martin Pospisil</Copyright>
 
     <!--
-      The Gleanvolt SDK every plugin is built on, from nuget.org. 1.5.0-preview.1 adds the export-price kind
-      (gleanvolt#520) the Spotovky plugin needs; the 1.5 line stays on previews until the owner releases it. 1.4.0
+      The Gleanvolt SDK every plugin is built on, from nuget.org. The 1.5 previews add the export-price kind
+      (gleanvolt#520) the Spotovky plugin needs, and preview.2 keeps a feed's own status when its source throws
+      (gleanvolt#521); the 1.5 line stays on previews until the owner releases it. 1.4.0
       was the release before: the feed layer, the run from WinGet's Links\ shim (#498), the unlogged page requests (#503).
     -->
-    <GleanvoltSdkVersion>1.5.0-preview.1</GleanvoltSdkVersion>
+    <GleanvoltSdkVersion>1.5.0-preview.2</GleanvoltSdkVersion>
 
     <!-- A plugin's own version: 0.0.0-dev in a plain build; the release workflow passes the tag's. -->
     <Version Condition="'$(Version)' == ''">0.0.0-dev</Version>
