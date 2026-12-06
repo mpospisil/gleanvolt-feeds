@@ -29,8 +29,7 @@ overrides it.
 - **Sends three days.** Each time, yesterday, today and tomorrow as Prague days, whatever Gleanvolt's time zone: every
   slot spotovky.cz has, usually 15 minutes each (92 or 100 a day when the clocks change).
 - **Currency.** CZK uses spotovky.cz's CZK/kWh price (without VAT); EUR its EUR/MWh price over 1000. Gleanvolt set to any
-  other currency is told that the owner is needed (`not-set-up`): spotovky.cz prices only CZK and EUR. Until a
-  fix in the Gleanvolt SDK, Gleanvolt shows that message as a plain failure rather than "needs the owner". The fee is a
+  other currency is told that the owner is needed (`not-set-up`): spotovky.cz prices only CZK and EUR. The fee is a
   bare number in that currency: after switching Gleanvolt between CZK and EUR, set it again.
 - **When.** When Gleanvolt asks (after every hello and hourly), every quarter of an hour from 13:00 to 15:30 Prague
   time until tomorrow's prices are complete (spotovky.cz has them from about 13:05; before that tomorrow is simply
