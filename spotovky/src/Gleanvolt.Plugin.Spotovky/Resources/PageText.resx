@@ -9,4 +9,20 @@
   <data name="RateLimited" xml:space="preserve"><value>spotovky.cz is limiting requests; the plugin asks again later.</value></data>
   <data name="ServiceChanged" xml:space="preserve"><value>spotovky.cz answered in a way this plugin does not understand; it may need an update.</value></data>
   <data name="NoPrices" xml:space="preserve"><value>spotovky.cz has no prices for today yet.</value></data>
+  <data name="ExportPrice" xml:space="preserve"><value>Export price</value></data>
+  <data name="Terms" xml:space="preserve"><value>The spot price minus {0}. Negative prices pass through.</value></data>
+  <data name="Today" xml:space="preserve"><value>Today</value></data>
+  <data name="Tomorrow" xml:space="preserve"><value>Tomorrow</value></data>
+  <data name="Time" xml:space="preserve"><value>Time</value></data>
+  <data name="Price" xml:space="preserve"><value>Price</value></data>
+  <data name="NoPricesYet" xml:space="preserve"><value>No prices yet: Gleanvolt has not asked for them.</value></data>
+  <data name="NotPublishedYet" xml:space="preserve"><value>Not published yet. spotovky.cz has tomorrow's prices from about 13:05.</value></data>
+  <data name="Attribution" xml:space="preserve"><value>Prices: OTE-ČR via</value></data>
+  <data name="TermsHeading" xml:space="preserve"><value>Export terms</value></data>
+  <data name="TermsIntro" xml:space="preserve"><value>The fee your buyer keeps per exported kWh. Gleanvolt is sent the spot price minus this fee. Prices that have already ended keep the fee they had.</value></data>
+  <data name="Fee" xml:space="preserve"><value>Fixed fee</value></data>
+  <data name="Save" xml:space="preserve"><value>Save</value></data>
+  <data name="Saved" xml:space="preserve"><value>Saved.</value></data>
+  <data name="NotAFee" xml:space="preserve"><value>Enter a fee of 0 or more, such as 0.35.</value></data>
+  <data name="NotKept" xml:space="preserve"><value>In use, but it could not be saved: the data directory is not writable, and a restart will forget it.</value></data>
 </root>
