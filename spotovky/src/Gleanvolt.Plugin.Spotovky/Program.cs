@@ -9,5 +9,10 @@ var builder = FeedPluginHost.CreateExportPriceBuilder<SpotovkyFeed>(args, plugin
 
 var options = builder.Configuration.GetSection(SpotovkyOptions.SectionName).Get<SpotovkyOptions>() ?? new SpotovkyOptions();
 builder.Services.AddSingleton(options);
+builder.Services.AddHttpClient<SpotovkyClient>(client =>
+{
+    client.BaseAddress = new Uri(options.BaseUrl, UriKind.Absolute);
+    client.Timeout = options.RequestTimeout;
+});
 
 FeedPluginHost.Build(builder).Run();
