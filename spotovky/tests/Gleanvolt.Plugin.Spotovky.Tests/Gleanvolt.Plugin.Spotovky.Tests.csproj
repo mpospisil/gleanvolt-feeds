@@ -8,6 +8,8 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
     <PackageReference Include="Microsoft.Extensions.TimeProvider.Testing" Version="9.10.0" />
+    <!-- The publish rules Gleanvolt applies, to check what the export terms produce. -->
+    <PackageReference Include="Gleanvolt.Providers.Testing" Version="$(GleanvoltSdkVersion)" />
     <PackageReference Include="bunit" Version="2.9.0" />
     <PackageReference Include="xunit" Version="2.9.3" />
     <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
