@@ -1,3 +1,6 @@
+using Gleanvolt.Providers.Contracts;
+using Microsoft.Extensions.Logging.Abstractions;
+
 namespace Gleanvolt.Plugin.Spotovky.Tests;
 
 public sealed class AfternoonPollerTests
@@ -42,4 +45,24 @@ public sealed class AfternoonPollerTests
     [Fact]
     public void NothingInTheMorning() =>
         Assert.False(AfternoonPoller.ShouldPublish(At(10, 0, day: 6), tomorrowComplete: false, rateDoneOn: Today));
+
+    [Fact]
+    public async Task AFailingPublishDoesNotStopThePoller()
+    {
+        var poller = new AfternoonPollerState();
+
+        await poller.TickAsync(At(14, 0), tomorrowComplete: false, _ => throw new InvalidOperationException("the connection dropped"), NullLogger.Instance, CancellationToken.None);
+
+        Assert.Null(poller.RateDoneOn);
+    }
+
+    [Fact]
+    public async Task AnAcceptedPublishAfterTheRateIsRemembered()
+    {
+        var poller = new AfternoonPollerState();
+
+        await poller.TickAsync(At(15, 15), tomorrowComplete: true, _ => Task.FromResult<PublishResult?>(new PublishResult(true, [])), NullLogger.Instance, CancellationToken.None);
+
+        Assert.Equal(Today, poller.RateDoneOn);
+    }
 }

@@ -89,6 +89,16 @@ public sealed class HomePageTests : BunitContext
     }
 
     [Fact]
+    public void TermsSayTheFeeComesOffNegativePricesToo()
+    {
+        Fee.Save(0.3m);
+
+        var page = Render<Home>();
+
+        Assert.Equal("The spot price minus 0.3 / kWh. Negative prices stay negative, the fee taken off them too.", page.Find("#terms").TextContent);
+    }
+
+    [Fact]
     public void SavesCommaFee()
     {
         var page = Render<Home>();
@@ -162,5 +172,7 @@ public sealed class HomePageTests : BunitContext
         var page = Render<Home>();
 
         Assert.Equal("Ceny: OTE-ČR přes spotovky.cz", page.Find("#attribution").TextContent.Trim());
+        Assert.Contains(page.FindAll("h2"), h2 => h2.TextContent == "Cena exportu");
+        Assert.Equal("Spotová cena minus 0 / kWh. Záporné ceny zůstávají záporné, poplatek se odečte i od nich.", page.Find("#terms").TextContent);
     }
 }

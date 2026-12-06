@@ -10,7 +10,7 @@
   <data name="ServiceChanged" xml:space="preserve"><value>spotovky.cz answered in a way this plugin does not understand; it may need an update.</value></data>
   <data name="NoPrices" xml:space="preserve"><value>spotovky.cz has no prices for today yet.</value></data>
   <data name="ExportPrice" xml:space="preserve"><value>Export price</value></data>
-  <data name="Terms" xml:space="preserve"><value>The spot price minus {0}. Negative prices pass through.</value></data>
+  <data name="Terms" xml:space="preserve"><value>The spot price minus {0}. Negative prices stay negative, the fee taken off them too.</value></data>
   <data name="Today" xml:space="preserve"><value>Today</value></data>
   <data name="Tomorrow" xml:space="preserve"><value>Tomorrow</value></data>
   <data name="Time" xml:space="preserve"><value>Time</value></data>

@@ -17,7 +17,7 @@ negative).
 
     export price = spot price − fee
 
-A negative spot price passes through, the fee taken off it too: a spot price of −0.50 CZK/kWh with a fee of 0.30 is
+A negative spot price stays negative, the fee taken off it too: a spot price of −0.50 CZK/kWh with a fee of 0.30 is
 an export price of −0.80. There is no percentage and no floor. Saving a new fee sends the prices again at once; Gleanvolt
 keeps every price that has already ended as it was, so a new fee changes the future only.
 
@@ -29,7 +29,9 @@ overrides it.
 - **Sends three days.** Each time, yesterday, today and tomorrow as Prague days, whatever Gleanvolt's time zone: every
   slot spotovky.cz has, usually 15 minutes each (92 or 100 a day when the clocks change).
 - **Currency.** CZK uses spotovky.cz's CZK/kWh price (without VAT); EUR its EUR/MWh price over 1000. Gleanvolt set to any
-  other currency is told that the owner is needed (`not-set-up`): spotovky.cz prices only CZK and EUR.
+  other currency is told that the owner is needed (`not-set-up`): spotovky.cz prices only CZK and EUR. Until a
+  fix in the Gleanvolt SDK, Gleanvolt shows that message as a plain failure rather than "needs the owner". The fee is a
+  bare number in that currency: after switching Gleanvolt between CZK and EUR, set it again.
 - **When.** When Gleanvolt asks (after every hello and hourly), every quarter of an hour from 13:00 to 15:30 Prague
   time until tomorrow's prices are complete (spotovky.cz has them from about 13:05; before that tomorrow is simply
   missing), and once each day from 15:15, after spotovky.cz republishes today and tomorrow with ČNB's final exchange

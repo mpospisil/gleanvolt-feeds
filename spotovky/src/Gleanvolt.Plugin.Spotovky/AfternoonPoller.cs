@@ -1,4 +1,5 @@
 using Gleanvolt.Providers.Client.ExportPrice;
+using Gleanvolt.Providers.Contracts;
 
 namespace Gleanvolt.Plugin.Spotovky;
 
@@ -13,10 +14,10 @@ public sealed class AfternoonPoller(ExportPriceProviderConnection connection, Sp
 {
     private static readonly TimeOnly WaitFrom = new(13, 0);
     private static readonly TimeOnly WaitUntil = new(15, 30);
-    private static readonly TimeOnly FinalRate = new(15, 15);
+    internal static readonly TimeOnly FinalRate = new(15, 15);
     private static readonly TimeSpan Step = TimeSpan.FromMinutes(15);
 
-    private DateOnly? _rateDoneOn;
+    private readonly AfternoonPollerState _state = new();
 
     /// <summary>Whether to publish at <paramref name="now"/>.</summary>
     /// <param name="now">The moment.</param>
@@ -40,25 +41,49 @@ public sealed class AfternoonPoller(ExportPriceProviderConnection connection, Sp
             var next = new DateTimeOffset(now.Ticks - now.Ticks % Step.Ticks, TimeSpan.Zero) + Step;
             await Task.Delay(next - now, time, stoppingToken).ConfigureAwait(false);
 
-            now = time.GetUtcNow();
-            if (!ShouldPublish(now, feed.TomorrowComplete, _rateDoneOn))
-            {
-                continue;
-            }
+            await _state.TickAsync(time.GetUtcNow(), feed.TomorrowComplete, connection.PublishNowAsync, logger, stoppingToken).ConfigureAwait(false);
+        }
+    }
+}
 
-            var result = await connection.PublishNowAsync(stoppingToken).ConfigureAwait(false);
-            if (result is null)
-            {
-                logger.LogInformation("Not connected to Gleanvolt; the next quarter hour tries again.");
-            }
-            else if (result.Accepted)
-            {
-                var local = TimeZoneInfo.ConvertTime(now, SpotovkyFeed.Prague);
-                if (TimeOnly.FromDateTime(local.DateTime) >= FinalRate)
-                {
-                    _rateDoneOn = DateOnly.FromDateTime(local.DateTime);
-                }
-            }
+/// <summary>
+/// One quarter hour of <see cref="AfternoonPoller"/>: publish when <see cref="AfternoonPoller.ShouldPublish"/> says so,
+/// and remember the day the final-rate publish was accepted. A publish that fails is logged, never thrown: an exception
+/// out of a background service would stop the plugin.
+/// </summary>
+internal sealed class AfternoonPollerState
+{
+    /// <summary>The Prague day the final-rate publish was accepted, or null.</summary>
+    public DateOnly? RateDoneOn { get; private set; }
+
+    public async Task TickAsync(DateTimeOffset now, bool tomorrowComplete, Func<CancellationToken, Task<PublishResult?>> publish, ILogger logger, CancellationToken cancellationToken)
+    {
+        if (!AfternoonPoller.ShouldPublish(now, tomorrowComplete, RateDoneOn))
+        {
+            return;
+        }
+
+        PublishResult? result;
+        try
+        {
+            result = await publish(cancellationToken).ConfigureAwait(false);
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            logger.LogWarning("Publishing the export prices failed ({Reason}); the next quarter hour tries again.", ex.Message);
+            return;
+        }
+
+        if (result is null)
+        {
+            logger.LogInformation("Nothing was published (not connected, or no prices); the next quarter hour tries again.");
+            return;
+        }
+
+        var local = TimeZoneInfo.ConvertTime(now, SpotovkyFeed.Prague);
+        if (result.Accepted && TimeOnly.FromDateTime(local.DateTime) >= AfternoonPoller.FinalRate)
+        {
+            RateDoneOn = DateOnly.FromDateTime(local.DateTime);
         }
     }
 }

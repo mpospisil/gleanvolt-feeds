@@ -21,6 +21,7 @@ jobs:
         include:
           - { name: openweather, project: OpenWeather }
           - { name: solar-sample, project: SolarForecastSample }
+          - { name: spotovky, project: Spotovky }
           - { name: tariff-sample, project: TariffSample }
     steps:
       - uses: actions/checkout@v4
