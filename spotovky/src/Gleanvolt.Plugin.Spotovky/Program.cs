@@ -14,5 +14,7 @@ builder.Services.AddHttpClient<SpotovkyClient>(client =>
     client.BaseAddress = new Uri(options.BaseUrl, UriKind.Absolute);
     client.Timeout = options.RequestTimeout;
 });
+builder.Services.AddSingleton<ExportFee>();
+builder.Services.AddHostedService<AfternoonPoller>();
 
 FeedPluginHost.Build(builder).Run();

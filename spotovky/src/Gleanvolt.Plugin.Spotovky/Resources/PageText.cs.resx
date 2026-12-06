@@ -4,4 +4,9 @@
   <resheader name="version"><value>2.0</value></resheader>
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="OnlyCzkEur" xml:space="preserve"><value>spotovky.cz má ceny jen v CZK a EUR; Gleanvolt používá {0}.</value></data>
+  <data name="Unreachable" xml:space="preserve"><value>spotovky.cz není dostupné: {0}</value></data>
+  <data name="RateLimited" xml:space="preserve"><value>spotovky.cz omezuje počet dotazů; plugin se zeptá znovu později.</value></data>
+  <data name="ServiceChanged" xml:space="preserve"><value>spotovky.cz odpovědělo způsobem, kterému tento plugin nerozumí; možná potřebuje aktualizaci.</value></data>
+  <data name="NoPrices" xml:space="preserve"><value>spotovky.cz zatím nemá ceny na dnešek.</value></data>
 </root>

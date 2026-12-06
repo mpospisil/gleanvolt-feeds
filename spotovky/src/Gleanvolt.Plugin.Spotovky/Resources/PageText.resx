@@ -4,4 +4,9 @@
   <resheader name="version"><value>2.0</value></resheader>
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="OnlyCzkEur" xml:space="preserve"><value>spotovky.cz has prices in CZK and EUR only; Gleanvolt uses {0}.</value></data>
+  <data name="Unreachable" xml:space="preserve"><value>spotovky.cz cannot be reached: {0}</value></data>
+  <data name="RateLimited" xml:space="preserve"><value>spotovky.cz is limiting requests; the plugin asks again later.</value></data>
+  <data name="ServiceChanged" xml:space="preserve"><value>spotovky.cz answered in a way this plugin does not understand; it may need an update.</value></data>
+  <data name="NoPrices" xml:space="preserve"><value>spotovky.cz has no prices for today yet.</value></data>
 </root>
