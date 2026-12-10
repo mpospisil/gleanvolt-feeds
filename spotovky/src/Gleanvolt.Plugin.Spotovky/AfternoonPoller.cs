@@ -1,4 +1,4 @@
-using Gleanvolt.Providers.Client.ExportPrice;
+using Gleanvolt.Providers.Client.GridPrice;
 using Gleanvolt.Providers.Contracts;
 
 namespace Gleanvolt.Plugin.Spotovky;
@@ -10,7 +10,7 @@ namespace Gleanvolt.Plugin.Spotovky;
 /// 5-minute reuse of a read, so the publish carries the new rate. Slots that ended before then keep the earlier one:
 /// Gleanvolt never rewrites a price that has ended.
 /// </summary>
-public sealed class AfternoonPoller(ExportPriceProviderConnection connection, SpotovkyFeed feed, TimeProvider time, ILogger<AfternoonPoller> logger) : BackgroundService
+public sealed class AfternoonPoller(GridPriceProviderConnection connection, SpotovkyFeed feed, TimeProvider time, ILogger<AfternoonPoller> logger) : BackgroundService
 {
     private static readonly TimeOnly WaitFrom = new(13, 0);
     private static readonly TimeOnly WaitUntil = new(15, 30);
@@ -70,7 +70,7 @@ internal sealed class AfternoonPollerState
         }
         catch (Exception ex) when (ex is not OperationCanceledException)
         {
-            logger.LogWarning("Publishing the export prices failed ({Reason}); the next quarter hour tries again.", ex.Message);
+            logger.LogWarning("Publishing the prices failed ({Reason}); the next quarter hour tries again.", ex.Message);
             return;
         }
 

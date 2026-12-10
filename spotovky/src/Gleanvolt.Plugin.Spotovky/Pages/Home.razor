@@ -1,22 +1,25 @@
 @page "/"
 @implements IDisposable
 @inject SpotovkyFeed Feed
+@inject ImportFee ImportFee
 @inject ExportFee Fee
 @inject TimeProvider Time
-@inject Gleanvolt.Providers.Client.ExportPrice.ExportPriceProviderConnection Connection
+@inject Gleanvolt.Providers.Client.GridPrice.GridPriceProviderConnection Connection
 
 @*
-    The plugin's page, shown on Gleanvolt's Settings under Export price: the feed layer's frame (the status, Gleanvolt,
-    when it last sent), the export prices last sent for today and tomorrow, and the one setting, the fixed fee. Saving
-    takes effect on the next answer, and a connected Gleanvolt gets one right away.
+    The plugin's page, shown on Gleanvolt's Settings under Grid prices: the feed layer's frame (the status, Gleanvolt,
+    when it last sent), the import and export prices last sent for today and tomorrow, and the two settings, the import
+    and the export fee. Saving takes effect on the next answer, and a connected Gleanvolt gets one right away.
 *@
 
 <FeedFrame>
     <ChildContent>
         <section>
-            <h2>@PageText.ExportPrice</h2>
+            <h2>@PageText.Prices</h2>
 
-            <p id="terms">@TermsBefore<span id="fee-in-use">@Fee.Current.ToString("0.####", CultureInfo.CurrentCulture)</span>@TermsAfter</p>
+            <p id="import-terms">@Before(PageText.ImportTerms)<span id="import-fee-in-use">@ImportFee.Current.ToString("0.####", CultureInfo.CurrentCulture)</span>@After(PageText.ImportTerms)</p>
+
+            <p id="terms">@Before(PageText.Terms)<span id="fee-in-use">@Fee.Current.ToString("0.####", CultureInfo.CurrentCulture)</span>@After(PageText.Terms)</p>
 
             <details id="prices-today" open>
                 <summary>@PageText.Today</summary>
@@ -38,6 +41,9 @@
 
             <p class="muted">@PageText.TermsIntro</p>
 
+            <label for="import-fee">@PageText.ImportFee@UnitSuffix</label>
+            <input id="import-fee" type="text" inputmode="decimal" autocomplete="off" @bind="_importFee" @bind:event="oninput" placeholder="0" />
+
             <label for="fee">@PageText.Fee@UnitSuffix</label>
             <input id="fee" type="text" inputmode="decimal" autocomplete="off" @bind="_fee" @bind:event="oninput" placeholder="0" />
 
@@ -54,6 +60,7 @@
 </FeedFrame>
 
 @code {
+    private string _importFee = string.Empty;
     private string _fee = string.Empty;
     private string? _message;
     private bool _messageIsError;
@@ -63,8 +70,10 @@
 
     protected override void OnInitialized()
     {
-        _fee = Fee.IsSaved ? Fee.Current.ToString(CultureInfo.CurrentCulture) : string.Empty;
+        _importFee = Shown(ImportFee);
+        _fee = Shown(Fee);
         Feed.Changed += Refresh;
+        ImportFee.Changed += Refresh;
         Fee.Changed += Refresh;
         Connection.Welcomed += OnWelcomed;
     }
@@ -72,11 +81,12 @@
     public void Dispose()
     {
         Feed.Changed -= Refresh;
+        ImportFee.Changed -= Refresh;
         Fee.Changed -= Refresh;
         Connection.Welcomed -= OnWelcomed;
     }
 
-    private void OnWelcomed(ExportPriceWelcome welcome) => Refresh();
+    private void OnWelcomed(GridPriceWelcome welcome) => Refresh();
 
     private void Refresh() => _ = InvokeAsync(_viewer.Wrap(StateHasChanged));
 
@@ -87,17 +97,21 @@
     // " (CZK / kWh)" once the currency is known.
     private string UnitSuffix => Currency is { } currency ? $" ({currency} / kWh)" : string.Empty;
 
-    // The terms sentence around the fee, so the fee itself can be marked.
-    private string TermsBefore => PageText.Terms.Split("{0}")[0];
+    // A terms sentence around its fee, so the fee itself can be marked.
+    private static string Before(string terms) => terms.Split("{0}")[0];
 
-    private string TermsAfter => " " + Unit + PageText.Terms.Split("{0}")[1];
+    private string After(string terms) => " " + Unit + terms.Split("{0}")[1];
+
+    private static string Shown(Fee fee) => fee.IsSaved ? fee.Current.ToString(CultureInfo.CurrentCulture) : string.Empty;
+
+    private static string Cell(GridSlotPrice? price) => price?.FinalPerKwh.ToString("0.0000", CultureInfo.CurrentCulture) ?? "–";
 
     private DateOnly Today => DateOnly.FromDateTime(TimeZoneInfo.ConvertTime(Time.GetUtcNow(), SpotovkyFeed.Prague).DateTime);
 
     private RenderFragment DayTable(DateOnly day, string none) => __builder =>
     {
         var slots = Feed.LastPrices
-            .Select(slot => (Local: TimeZoneInfo.ConvertTime(slot.Start, SpotovkyFeed.Prague), slot.PricePerKwh))
+            .Select(slot => (Local: TimeZoneInfo.ConvertTime(slot.Start, SpotovkyFeed.Prague), slot.Import, slot.Export))
             .Where(slot => DateOnly.FromDateTime(slot.Local.DateTime) == day)
             .ToList();
 
@@ -108,11 +122,11 @@
         }
 
         <table>
-            <thead><tr><th>@PageText.Time</th><th>@PageText.Price (@Unit)</th></tr></thead>
+            <thead><tr><th>@PageText.Time</th><th>@PageText.Import (@Unit)</th><th>@PageText.Export (@Unit)</th></tr></thead>
             <tbody>
                 @foreach (var slot in slots)
                 {
-                    <tr><td>@slot.Local.ToString("HH:mm", CultureInfo.InvariantCulture)</td><td>@slot.PricePerKwh.ToString("0.0000", CultureInfo.CurrentCulture)</td></tr>
+                    <tr><td>@slot.Local.ToString("HH:mm", CultureInfo.InvariantCulture)</td><td>@Cell(slot.Import)</td><td>@Cell(slot.Export)</td></tr>
                 }
             </tbody>
         </table>
@@ -120,25 +134,17 @@
 
     private async Task SaveAsync()
     {
-        decimal fee = 0;
-        if (_fee.Trim().Length > 0 && !ExportFee.TryParse(_fee, out fee))
+        if (!TryRead(_importFee, out var importFee) || !TryRead(_fee, out var exportFee))
         {
             _messageIsError = true;
             _message = PageText.NotAFee;
             return;
         }
 
-        var kept = true;
-        if (_fee.Trim().Length == 0)
-        {
-            Fee.Clear();
-        }
-        else
-        {
-            kept = Fee.Save(fee);
-        }
+        var kept = Apply(ImportFee, importFee) & Apply(Fee, exportFee);
 
-        _fee = _fee.Trim().Length == 0 ? string.Empty : fee.ToString(CultureInfo.CurrentCulture);
+        _importFee = Shown(ImportFee);
+        _fee = Shown(Fee);
         _messageIsError = !kept;
         _message = kept ? PageText.Saved : PageText.NotKept;
 
@@ -147,5 +153,35 @@
         {
             await Connection.PublishNowAsync();
         }
+    }
+
+    // An empty field is no fee (null); anything else must be a fee.
+    private static bool TryRead(string text, out decimal? fee)
+    {
+        fee = null;
+        if (text.Trim().Length == 0)
+        {
+            return true;
+        }
+
+        if (!Spotovky.Fee.TryParse(text, out var value))
+        {
+            return false;
+        }
+
+        fee = value;
+        return true;
+    }
+
+    // Saves the fee, or clears it when the field was empty. False when it could not be written.
+    private static bool Apply(Fee fee, decimal? value)
+    {
+        if (value is not { } amount)
+        {
+            fee.Clear();
+            return true;
+        }
+
+        return fee.Save(amount);
     }
 }

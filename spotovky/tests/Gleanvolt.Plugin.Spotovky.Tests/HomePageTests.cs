@@ -2,7 +2,7 @@ using System.Globalization;
 using Bunit;
 using Gleanvolt.Feeds;
 using Gleanvolt.Plugin.Spotovky.Pages;
-using Gleanvolt.Providers.Contracts.ExportPrice;
+using Gleanvolt.Providers.Contracts.GridPrice;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Time.Testing;
@@ -15,7 +15,7 @@ namespace Gleanvolt.Plugin.Spotovky.Tests;
 /// </summary>
 public sealed class HomePageTests : BunitContext
 {
-    private static readonly ExportPriceWelcome Welcome = new() { TimeZone = "Europe/Prague", Currency = "CZK" };
+    private static readonly GridPriceWelcome Welcome = new() { TimeZone = "Europe/Prague", Currency = "CZK" };
     private static readonly DateOnly Dec4 = new(2026, 12, 4);
     private static readonly DateOnly Dec5 = new(2026, 12, 5);
     private static readonly DateOnly Dec6 = new(2026, 12, 6);
@@ -32,12 +32,13 @@ public sealed class HomePageTests : BunitContext
         CultureInfo.CurrentCulture = CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("en");
 
         var plugin = new PluginInfo("spotovky", "Spotovky", SpotovkyOptions.SectionName, 8106) { PageAssembly = typeof(SpotovkyFeed).Assembly };
-        var builder = FeedPluginHost.CreateExportPriceBuilder<SpotovkyFeed>(
+        var builder = FeedPluginHost.CreateGridPriceBuilder<SpotovkyFeed>(
             [$"--DataDirectory={_directory}", "--Urls=http://127.0.0.1:0"], plugin);
 
         // As Program.cs has them, with the fake spotovky.cz behind the client and a fixed clock.
         builder.Services.AddSingleton(new SpotovkyOptions());
         builder.Services.AddSingleton(new SpotovkyClient(new HttpClient(_spotovky, disposeHandler: false) { BaseAddress = new Uri("https://api.spotovky.cz/") }));
+        builder.Services.AddSingleton<ImportFee>();
         builder.Services.AddSingleton<ExportFee>();
         builder.Services.AddSingleton<TimeProvider>(_time);
 
@@ -64,6 +65,8 @@ public sealed class HomePageTests : BunitContext
     private SpotovkyFeed Feed => _host.Services.GetRequiredService<SpotovkyFeed>();
 
     private ExportFee Fee => _host.Services.GetRequiredService<ExportFee>();
+
+    private ImportFee ImportFee => _host.Services.GetRequiredService<ImportFee>();
 
     private async Task PrimeAsync(bool tomorrow = true)
     {
@@ -95,7 +98,7 @@ public sealed class HomePageTests : BunitContext
 
         var page = Render<Home>();
 
-        Assert.Equal("The spot price minus 0.3 / kWh. Negative prices stay negative, the fee taken off them too.", page.Find("#terms").TextContent);
+        Assert.Equal("Export: the spot price minus 0.3 / kWh. Negative prices stay negative, the fee taken off them too.", page.Find("#terms").TextContent);
     }
 
     [Fact]
@@ -109,6 +112,23 @@ public sealed class HomePageTests : BunitContext
         page.WaitForAssertion(() => Assert.Contains("ok", page.Find("#fee-message").ClassList));
         Assert.Equal(0.35m, Fee.Current);
         Assert.Equal("0.35", page.Find("#fee-in-use").TextContent);
+    }
+
+    [Fact]
+    public async Task SavesImportFeeAndShowsImportPrices()
+    {
+        await PrimeAsync();
+        var page = Render<Home>();
+
+        page.Find("#import-fee").Input("0,5");
+        page.Find("#fee-save").Click();
+
+        page.WaitForAssertion(() => Assert.Contains("ok", page.Find("#fee-message").ClassList));
+        Assert.Equal(0.5m, ImportFee.Current);
+        Assert.Equal("0.5", page.Find("#import-fee-in-use").TextContent);
+        Assert.Equal(
+            "Import: the spot price plus 0.5 CZK / kWh, before distribution, which Gleanvolt adds from its tariff.",
+            page.Find("#import-terms").TextContent);
     }
 
     [Fact]
@@ -150,6 +170,7 @@ public sealed class HomePageTests : BunitContext
         Assert.Equal(96, today.Count);
         Assert.Equal("00:00", today[0].Children[0].TextContent);
         Assert.Equal("2.5000", today[0].Children[1].TextContent);
+        Assert.Equal("2.5000", today[0].Children[2].TextContent);
         Assert.Equal(96, page.FindAll("#prices-tomorrow tbody tr").Count);
     }
 
@@ -172,7 +193,7 @@ public sealed class HomePageTests : BunitContext
         var page = Render<Home>();
 
         Assert.Equal("Ceny: OTE-ČR přes spotovky.cz", page.Find("#attribution").TextContent.Trim());
-        Assert.Contains(page.FindAll("h2"), h2 => h2.TextContent == "Cena exportu");
-        Assert.Equal("Spotová cena minus 0 / kWh. Záporné ceny zůstávají záporné, poplatek se odečte i od nich.", page.Find("#terms").TextContent);
+        Assert.Contains(page.FindAll("h2"), h2 => h2.TextContent == "Ceny elektřiny");
+        Assert.Equal("Export: spotová cena minus 0 / kWh. Záporné ceny zůstávají záporné, poplatek se odečte i od nich.", page.Find("#terms").TextContent);
     }
 }
