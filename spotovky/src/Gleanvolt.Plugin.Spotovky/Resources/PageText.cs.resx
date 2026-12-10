@@ -9,20 +9,23 @@
   <data name="RateLimited" xml:space="preserve"><value>spotovky.cz omezuje počet dotazů; plugin se zeptá znovu později.</value></data>
   <data name="ServiceChanged" xml:space="preserve"><value>spotovky.cz odpovědělo způsobem, kterému tento plugin nerozumí; možná potřebuje aktualizaci.</value></data>
   <data name="NoPrices" xml:space="preserve"><value>spotovky.cz zatím nemá ceny na dnešek.</value></data>
-  <data name="ExportPrice" xml:space="preserve"><value>Cena exportu</value></data>
-  <data name="Terms" xml:space="preserve"><value>Spotová cena minus {0}. Záporné ceny zůstávají záporné, poplatek se odečte i od nich.</value></data>
+  <data name="Terms" xml:space="preserve"><value>Export: spotová cena minus {0}. Záporné ceny zůstávají záporné, poplatek se odečte i od nich.</value></data>
   <data name="Today" xml:space="preserve"><value>Dnes</value></data>
   <data name="Tomorrow" xml:space="preserve"><value>Zítra</value></data>
   <data name="Time" xml:space="preserve"><value>Čas</value></data>
-  <data name="Price" xml:space="preserve"><value>Cena</value></data>
   <data name="NoPricesYet" xml:space="preserve"><value>Zatím žádné ceny: Gleanvolt si o ně ještě neřekl.</value></data>
   <data name="NotPublishedYet" xml:space="preserve"><value>Zatím nezveřejněno. spotovky.cz má zítřejší ceny zhruba od 13:05.</value></data>
   <data name="Attribution" xml:space="preserve"><value>Ceny: OTE-ČR přes</value></data>
-  <data name="TermsHeading" xml:space="preserve"><value>Podmínky exportu</value></data>
-  <data name="TermsIntro" xml:space="preserve"><value>Poplatek, který si odběratel strhne za každou exportovanou kWh. Gleanvolt dostane spotovou cenu minus tento poplatek. Ceny, které už skončily, si ponechají poplatek, který měly.</value></data>
-  <data name="Fee" xml:space="preserve"><value>Pevný poplatek</value></data>
+  <data name="TermsHeading" xml:space="preserve"><value>Podmínky dodavatele</value></data>
+  <data name="TermsIntro" xml:space="preserve"><value>Poplatek, který dodavatel přičte ke spotové ceně za každou importovanou kWh, a poplatek, který si odběratel strhne za každou exportovanou kWh. Distribuce není součástí ani jednoho: přičte ji Gleanvolt podle svého tarifu. Ceny, které už skončily, si ponechají poplatky, které měly.</value></data>
+  <data name="Fee" xml:space="preserve"><value>Poplatek za export</value></data>
   <data name="Save" xml:space="preserve"><value>Uložit</value></data>
   <data name="Saved" xml:space="preserve"><value>Uloženo.</value></data>
   <data name="NotAFee" xml:space="preserve"><value>Zadejte poplatek 0 nebo vyšší, například 0,35.</value></data>
   <data name="NotKept" xml:space="preserve"><value>Používá se, ale nepodařilo se ho uložit: do datového adresáře nelze zapisovat a po restartu se zapomene.</value></data>
+  <data name="Prices" xml:space="preserve"><value>Ceny elektřiny</value></data>
+  <data name="ImportTerms" xml:space="preserve"><value>Import: spotová cena plus {0}, bez distribuce, kterou přičte Gleanvolt podle svého tarifu.</value></data>
+  <data name="ImportFee" xml:space="preserve"><value>Poplatek za import</value></data>
+  <data name="Import" xml:space="preserve"><value>Import</value></data>
+  <data name="Export" xml:space="preserve"><value>Export</value></data>
 </root>

@@ -1,6 +1,6 @@
 using System.Net;
 using Gleanvolt.Providers.Contracts;
-using Gleanvolt.Providers.Contracts.ExportPrice;
+using Gleanvolt.Providers.Contracts.GridPrice;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Time.Testing;
 
@@ -8,7 +8,7 @@ namespace Gleanvolt.Plugin.Spotovky.Tests;
 
 public sealed class SpotovkyFeedTests : IDisposable
 {
-    private static readonly ExportPriceWelcome Prague = new() { TimeZone = "Europe/Prague", Currency = "CZK" };
+    private static readonly GridPriceWelcome Prague = new() { TimeZone = "Europe/Prague", Currency = "CZK" };
     private static readonly DateOnly Dec4 = new(2026, 12, 4);
     private static readonly DateOnly Dec5 = new(2026, 12, 5);
     private static readonly DateOnly Dec6 = new(2026, 12, 6);
@@ -20,10 +20,13 @@ public sealed class SpotovkyFeedTests : IDisposable
 
     public void Dispose() => _settings.Dispose();
 
+    private ImportFee? _importFee;
+
     private (SpotovkyFeed Feed, ExportFee Fee) Feed()
     {
         var fee = new ExportFee(_settings.Create());
-        var feed = new SpotovkyFeed(SpotovkyFixture.Client(_stub), fee, new SpotovkyOptions(), _time, NullLogger<SpotovkyFeed>.Instance);
+        _importFee = new ImportFee(_settings.Create());
+        var feed = new SpotovkyFeed(SpotovkyFixture.Client(_stub), _importFee, fee, new SpotovkyOptions(), _time, NullLogger<SpotovkyFeed>.Instance);
         return (feed, fee);
     }
 
@@ -204,7 +207,7 @@ public sealed class SpotovkyFeedTests : IDisposable
         fee.Save(0.30m);
         var data = await feed.GetPricesAsync(Prague, CancellationToken.None);
 
-        Assert.All(data.Slots, slot => Assert.Equal(1.70m, slot.PricePerKwh));
+        Assert.All(data.Slots, slot => Assert.Equal(1.70m, slot.Export!.FinalPerKwh));
         Assert.Equal(3, _stub.Total);
     }
 
@@ -217,6 +220,20 @@ public sealed class SpotovkyFeedTests : IDisposable
         var data = await feed.GetPricesAsync(Prague with { Currency = "EUR" }, CancellationToken.None);
 
         Assert.Equal("EUR", data.Currency);
-        Assert.All(data.Slots, slot => Assert.Equal(0.08m, slot.PricePerKwh));
+        Assert.All(data.Slots, slot => Assert.Equal(0.08m, slot.Export!.FinalPerKwh));
+    }
+
+    [Fact]
+    public async Task ImportFeeAppliesWithoutRead()
+    {
+        ServeThreeDays(czk: 2m);
+        var (feed, _) = Feed();
+        await feed.GetPricesAsync(Prague, CancellationToken.None);
+
+        _importFee!.Save(0.45m);
+        var data = await feed.GetPricesAsync(Prague, CancellationToken.None);
+
+        Assert.All(data.Slots, slot => Assert.Equal(new GridSlotPrice(2m, 2.45m), slot.Import));
+        Assert.Equal(3, _stub.Total);
     }
 }

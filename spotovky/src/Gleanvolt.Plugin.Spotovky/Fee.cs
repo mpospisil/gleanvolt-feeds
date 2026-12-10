@@ -4,20 +4,17 @@ using Gleanvolt.Plugins;
 namespace Gleanvolt.Plugin.Spotovky;
 
 /// <summary>
-/// The fixed fee per kWh the owner's buyer keeps, in Gleanvolt's currency: saved on the plugin's page as
-/// <c>exportFee</c>, or <c>Spotovky:ExportFee</c> in the configuration. 0 when unset; never negative.
+/// A fixed fee per kWh in Gleanvolt's currency, saved on the plugin's page or set in the configuration. 0 when unset;
+/// never negative. <see cref="ImportFee"/> and <see cref="ExportFee"/> are the two.
 /// </summary>
-public sealed class ExportFee
+public abstract class Fee
 {
-    /// <summary>The setting's name.</summary>
-    public const string Name = "exportFee";
-
     private readonly SavedSetting _setting;
 
-    public ExportFee(PluginSettings settings)
+    protected Fee(PluginSettings settings, string name)
     {
         ArgumentNullException.ThrowIfNull(settings);
-        _setting = settings.Get(Name);
+        _setting = settings.Get(name);
         _setting.Changed += () => Changed?.Invoke();
     }
 
@@ -47,4 +44,24 @@ public sealed class ExportFee
         return text is not null
             && decimal.TryParse(text.Trim().Replace(',', '.'), NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out fee);
     }
+}
+
+/// <summary>
+/// What the owner's supplier adds to the spot price per imported kWh (their margin, before distribution, which
+/// Gleanvolt adds from its tariff): <c>importFee</c> on the page, or <c>Spotovky:ImportFee</c> in the configuration.
+/// </summary>
+public sealed class ImportFee(PluginSettings settings) : Fee(settings, Name)
+{
+    /// <summary>The setting's name.</summary>
+    public const string Name = "importFee";
+}
+
+/// <summary>
+/// What the owner's buyer keeps per exported kWh: <c>exportFee</c> on the page, or <c>Spotovky:ExportFee</c> in the
+/// configuration.
+/// </summary>
+public sealed class ExportFee(PluginSettings settings) : Fee(settings, Name)
+{
+    /// <summary>The setting's name.</summary>
+    public const string Name = "exportFee";
 }

@@ -2,14 +2,14 @@
 
 The feed plugins for [Gleanvolt](https://github.com/mpospisil/gleanvolt), the solar EV-charging controller. A feed
 plugin is a small program that supplies one kind of data to Gleanvolt: the weather, a solar forecast, an electricity
-tariff or an export price. It only supplies data; Gleanvolt does the planning. It has its own page for its settings, such as an API key.
+tariff or grid prices. It only supplies data; Gleanvolt does the planning. It has its own page for its settings, such as an API key.
 Open that page from Gleanvolt's Settings → Plugins, or straight at its own address, where Gleanvolt's login is asked
 first. A feed fix ships here, without a Gleanvolt release.
 
 | Plugin | Kind | Service | Image | Page |
 |---|---|---|---|---|
 | [OpenWeather](openweather/README.md) | weather | OpenWeatherMap | `ghcr.io/mpospisil/gleanvolt-plugin-openweather` | 8096 |
-| [Spotovky](spotovky/README.md) | export price | spotovky.cz | not released yet (Gleanvolt 1.5.0 or later) | 8106 |
+| [Spotovky](spotovky/README.md) | grid price | spotovky.cz | not released yet (Gleanvolt 1.5.0 or later) | 8106 |
 | [Solar forecast sample](solar-sample/README.md) | solar forecast | simulated | not released | 8104 |
 | [Tariff sample](tariff-sample/README.md) | tariff | simulated | not released | 8105 |
 
@@ -59,8 +59,8 @@ released yet, pack them from Gleanvolt's source into `artifacts/feed/`, which `N
 
 ```sh
 cd ../gleanvolt
-for p in Gleanvolt.Providers.Contracts Gleanvolt.Providers.Client Gleanvolt.Providers.Testing Gleanvolt.Plugins.Hosting Gleanvolt.Chargers.Hosting Gleanvolt.Cars.Hosting Gleanvolt.Feeds.Hosting Gleanvolt.Modbus; do
-  dotnet pack src/$p -c Release -p:BuildNumber=0 -p:VersionSuffix=preview.2 -p:ContinuousIntegrationBuild=true -o ../gleanvolt-feeds/artifacts/feed
+for p in Gleanvolt.Providers.Contracts Gleanvolt.Providers.Client Gleanvolt.Providers.Testing Gleanvolt.Plugins.Hosting Gleanvolt.Chargers.Hosting Gleanvolt.Cars.Hosting Gleanvolt.Feeds.Hosting Gleanvolt.Modbus Gleanvolt.Devices.Hosting Gleanvolt.Inverters.Hosting; do
+  dotnet pack src/$p -c Release -p:BuildNumber=0 -p:VersionSuffix=preview.N -p:ContinuousIntegrationBuild=true -o ../gleanvolt-feeds/artifacts/feed
 done
 ```
 

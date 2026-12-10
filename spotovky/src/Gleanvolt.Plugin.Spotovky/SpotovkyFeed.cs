@@ -1,28 +1,29 @@
 using Gleanvolt.Feeds;
 using Gleanvolt.Plugin.Spotovky.Resources;
-using Gleanvolt.Providers.Client.ExportPrice;
+using Gleanvolt.Providers.Client.GridPrice;
 using Gleanvolt.Providers.Contracts;
-using Gleanvolt.Providers.Contracts.ExportPrice;
+using Gleanvolt.Providers.Contracts.GridPrice;
 
 namespace Gleanvolt.Plugin.Spotovky;
 
 /// <summary>
-/// The export prices for Gleanvolt: what the SDK asks after every hello and every refresh request, and what
+/// The import and export prices for Gleanvolt: what the SDK asks after every hello and every refresh request, and what
 /// <see cref="AfternoonPoller"/> publishes unprompted. Each answer carries yesterday, today and tomorrow, as Prague
-/// delivery days whatever Gleanvolt's zone (spotovky.cz's days are Prague's), priced by <see cref="ExportTerms"/> with
-/// the fee in use. Gleanvolt keeps a slot that has ended as it was first stored, so a republish changes the future only.
+/// delivery days whatever Gleanvolt's zone (spotovky.cz's days are Prague's), priced by <see cref="GridTerms"/> with
+/// the fees in use. Gleanvolt keeps a slot that has ended as it was first stored, so a republish changes the future only.
 ///
 /// <para>A day is read at most once every <see cref="SpotovkyOptions.MinimumTimeBetweenReads"/>, and a complete past
 /// day never again. A failed read keeps the copy in hand and says so in the status; with no slot at all to publish the
 /// status is set and the call throws, and Gleanvolt keeps what it stored.</para>
 /// </summary>
-public sealed class SpotovkyFeed : PluginFeed, IExportPriceSource
+public sealed class SpotovkyFeed : PluginFeed, IGridPriceSource
 {
     /// <summary>spotovky.cz's days are Prague's.</summary>
     public static readonly TimeZoneInfo Prague = TimeZoneInfo.FindSystemTimeZoneById("Europe/Prague");
 
     private readonly SpotovkyClient _client;
-    private readonly ExportFee _fee;
+    private readonly ImportFee _importFee;
+    private readonly ExportFee _exportFee;
     private readonly SpotovkyOptions _options;
     private readonly TimeProvider _time;
     private readonly ILogger<SpotovkyFeed> _logger;
@@ -31,17 +32,18 @@ public sealed class SpotovkyFeed : PluginFeed, IExportPriceSource
     // Each day read, or null when spotovky.cz has none yet, with when it was read.
     private readonly Dictionary<DateOnly, (SpotovkyDay? Day, DateTimeOffset ReadAt)> _days = [];
 
-    public SpotovkyFeed(SpotovkyClient client, ExportFee fee, SpotovkyOptions options, TimeProvider time, ILogger<SpotovkyFeed> logger)
+    public SpotovkyFeed(SpotovkyClient client, ImportFee importFee, ExportFee exportFee, SpotovkyOptions options, TimeProvider time, ILogger<SpotovkyFeed> logger)
     {
         _client = client;
-        _fee = fee;
+        _importFee = importFee;
+        _exportFee = exportFee;
         _options = options;
         _time = time;
         _logger = logger;
     }
 
     /// <summary>The prices last returned, for the page: empty until the first answer.</summary>
-    public IReadOnlyList<ExportPriceSlot> LastPrices { get; private set; } = [];
+    public IReadOnlyList<GridPriceSlot> LastPrices { get; private set; } = [];
 
     /// <summary>The currency of <see cref="LastPrices"/>, or null.</summary>
     public string? LastCurrency { get; private set; }
@@ -49,11 +51,11 @@ public sealed class SpotovkyFeed : PluginFeed, IExportPriceSource
     /// <summary>Whether tomorrow (in Prague) has been read in full.</summary>
     public bool TomorrowComplete { get; private set; }
 
-    public async Task<ExportPriceData> GetPricesAsync(ExportPriceWelcome site, CancellationToken cancellationToken)
+    public async Task<GridPriceData> GetPricesAsync(GridPriceWelcome site, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(site);
 
-        if (!ExportTerms.Supports(site.Currency))
+        if (!GridTerms.Supports(site.Currency))
         {
             var words = Say.Of(nameof(PageText.OnlyCzkEur)).Format(site.Currency);
             NeedsOwner(words, ProviderStatusCodes.NotSetUp);
@@ -95,7 +97,7 @@ public sealed class SpotovkyFeed : PluginFeed, IExportPriceSource
 
             TomorrowComplete = _days.TryGetValue(today.AddDays(1), out var tomorrow) && tomorrow.Day is { Complete: true };
 
-            var slots = ExportTerms.Apply(_days.Values.Select(held => held.Day).OfType<SpotovkyDay>(), site.Currency, _fee.Current);
+            var slots = GridTerms.Apply(_days.Values.Select(held => held.Day).OfType<SpotovkyDay>(), site.Currency, _importFee.Current, _exportFee.Current);
 
             if (failure is not null)
             {
@@ -120,7 +122,7 @@ public sealed class SpotovkyFeed : PluginFeed, IExportPriceSource
             LastPrices = slots;
             LastCurrency = site.Currency;
             Published(now);
-            return new ExportPriceData(now, null, site.Currency, slots);
+            return new GridPriceData(now, null, site.Currency, slots);
         }
         finally
         {
