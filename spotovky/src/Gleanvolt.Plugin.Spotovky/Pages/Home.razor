@@ -8,7 +8,7 @@
 
 @*
     The plugin's page, shown on Gleanvolt's Settings under Grid prices: the feed layer's frame (the status, Gleanvolt,
-    when it last sent), the import and export prices last sent for today and tomorrow, and the two settings, the import
+    when it last sent), the import and export prices last sent for today and tomorrow (each day collapsed until opened), and the two settings, the import
     and the export fee. Saving takes effect on the next answer, and a connected Gleanvolt gets one right away.
 *@
 
@@ -21,7 +21,7 @@
 
             <p id="terms">@Before(PageText.Terms)<span id="fee-in-use">@Fee.Current.ToString("0.####", CultureInfo.CurrentCulture)</span>@After(PageText.Terms)</p>
 
-            <details id="prices-today" open>
+            <details id="prices-today">
                 <summary>@PageText.Today</summary>
                 @DayTable(Today, PageText.NoPricesYet)
             </details>
