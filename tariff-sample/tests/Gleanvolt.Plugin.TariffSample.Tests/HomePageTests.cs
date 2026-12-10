@@ -62,8 +62,17 @@ public sealed class HomePageTests : BunitContext
         Assert.Equal("2.1", settings.Get("lowPrice").Current);
         Assert.Null(settings.Get("highPrice").Current);
 
+        page.Find("#low-export-price").Input("0,4");
+        page.Find("#prices-save").Click();
+
+        page.WaitForAssertion(() => Assert.Equal("0.4", settings.Get("lowExportPrice").Current));
+        Assert.Null(settings.Get("highExportPrice").Current);
+        Assert.Equal("2.1", settings.Get("lowPrice").Current);
+
         var windows = (await feed.GetTariffAsync(welcome, CancellationToken.None)).Windows;
         Assert.All(windows.Where(window => window.Rate == TariffRate.Low), window => Assert.Equal(2.1m, window.PricePerKwh));
         Assert.All(windows.Where(window => window.Rate == TariffRate.High), window => Assert.Null(window.PricePerKwh));
+        Assert.All(windows.Where(window => window.Rate == TariffRate.Low), window => Assert.Equal(0.4m, window.ExportPricePerKwh));
+        Assert.All(windows.Where(window => window.Rate == TariffRate.High), window => Assert.Null(window.ExportPricePerKwh));
     }
 }

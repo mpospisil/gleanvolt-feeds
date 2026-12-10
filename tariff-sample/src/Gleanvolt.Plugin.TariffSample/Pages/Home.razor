@@ -6,7 +6,7 @@
 
 @*
     The sample's page, shown on Gleanvolt's Settings under Tariff: the feed layer's frame (the status, Gleanvolt, when it
-    last sent), the pattern the sample sends, and its two settings, the prices. Saving takes effect on the next answer,
+    last sent), the pattern the sample sends, and its settings, the import and export prices. Saving takes effect on the next answer,
     and a connected Gleanvolt gets one right away.
 *@
 
@@ -22,6 +22,10 @@
                 <dd id="low-in-use">@PriceText(Feed.LowPrice)</dd>
                 <dt>@PageText.High</dt>
                 <dd id="high-in-use">@PriceText(Feed.HighPrice)</dd>
+                <dt>@PageText.LowExport</dt>
+                <dd id="low-export-in-use">@PriceText(Feed.LowExportPrice)</dd>
+                <dt>@PageText.HighExport</dt>
+                <dd id="high-export-in-use">@PriceText(Feed.HighExportPrice)</dd>
             </dl>
         </section>
     </ChildContent>
@@ -40,6 +44,14 @@
             <input id="high-price" type="text" inputmode="decimal" autocomplete="off" @bind="_high" @bind:event="oninput"
                    placeholder="@PageText.OwnersPrice" />
 
+            <label for="low-export-price">@PageText.LowExportPrice@Unit</label>
+            <input id="low-export-price" type="text" inputmode="decimal" autocomplete="off" @bind="_lowExport" @bind:event="oninput"
+                   placeholder="@PageText.OwnersPrice" />
+
+            <label for="high-export-price">@PageText.HighExportPrice@Unit</label>
+            <input id="high-export-price" type="text" inputmode="decimal" autocomplete="off" @bind="_highExport" @bind:event="oninput"
+                   placeholder="@PageText.OwnersPrice" />
+
             <div class="actions">
                 <button type="button" id="prices-save" @onclick="SaveAsync">@PageText.Save</button>
             </div>
@@ -55,6 +67,8 @@
 @code {
     private string _low = string.Empty;
     private string _high = string.Empty;
+    private string _lowExport = string.Empty;
+    private string _highExport = string.Empty;
     private string? _message;
     private bool _messageIsError;
 
@@ -65,6 +79,8 @@
     {
         _low = Shown("lowPrice");
         _high = Shown("highPrice");
+        _lowExport = Shown("lowExportPrice");
+        _highExport = Shown("highExportPrice");
         Feed.Changed += Refresh;
         Connection.Welcomed += OnWelcomed;
     }
@@ -95,16 +111,20 @@
 
     private async Task SaveAsync()
     {
-        if (!TryRead(_low, out var low) || !TryRead(_high, out var high))
+        if (!TryRead(_low, out var low) || !TryRead(_high, out var high)
+            || !TryRead(_lowExport, out var lowExport) || !TryRead(_highExport, out var highExport))
         {
             _messageIsError = true;
             _message = PageText.NotAPrice;
             return;
         }
 
-        var kept = Apply("lowPrice", low) & Apply("highPrice", high);
-        _low = low is { } l ? l.ToString(CultureInfo.CurrentCulture) : string.Empty;
-        _high = high is { } h ? h.ToString(CultureInfo.CurrentCulture) : string.Empty;
+        var kept = Apply("lowPrice", low) & Apply("highPrice", high)
+            & Apply("lowExportPrice", lowExport) & Apply("highExportPrice", highExport);
+        _low = Text(low);
+        _high = Text(high);
+        _lowExport = Text(lowExport);
+        _highExport = Text(highExport);
         _messageIsError = !kept;
         _message = kept ? PageText.Saved : PageText.NotKept;
 
@@ -114,6 +134,8 @@
             await Connection.PublishNowAsync();
         }
     }
+
+    private static string Text(decimal? price) => price is { } value ? value.ToString(CultureInfo.CurrentCulture) : string.Empty;
 
     // Empty is no price; anything else must be a number.
     private static bool TryRead(string text, out decimal? price)

@@ -10,9 +10,13 @@
   <data name="High" xml:space="preserve"><value>Price when high</value></data>
   <data name="OwnersPrice" xml:space="preserve"><value>the owner's price</value></data>
   <data name="PricesHeading" xml:space="preserve"><value>The prices</value></data>
-  <data name="PricesIntro" xml:space="preserve"><value>Optional prices per kWh on the windows, in the currency Gleanvolt uses. A price may be negative. Leave one empty and Gleanvolt uses the owner's shared price for those windows.</value></data>
+  <data name="PricesIntro" xml:space="preserve"><value>Optional prices per kWh on the windows, what import costs and what export earns, in the currency Gleanvolt uses. A price may be negative. Leave one empty and Gleanvolt uses the owner's shared price for those windows.</value></data>
   <data name="LowPrice" xml:space="preserve"><value>Low tariff price</value></data>
   <data name="HighPrice" xml:space="preserve"><value>High tariff price</value></data>
+  <data name="LowExport" xml:space="preserve"><value>Export earns when low</value></data>
+  <data name="HighExport" xml:space="preserve"><value>Export earns when high</value></data>
+  <data name="LowExportPrice" xml:space="preserve"><value>Low tariff export price</value></data>
+  <data name="HighExportPrice" xml:space="preserve"><value>High tariff export price</value></data>
   <data name="Save" xml:space="preserve"><value>Save</value></data>
   <data name="Saved" xml:space="preserve"><value>Saved. The next tariff sent uses the prices.</value></data>
   <data name="NotKept" xml:space="preserve"><value>In use, but they could not be saved: the data directory cannot be written to, so they are forgotten at a restart.</value></data>
