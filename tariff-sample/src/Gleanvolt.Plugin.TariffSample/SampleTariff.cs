@@ -12,6 +12,10 @@ namespace Gleanvolt.Plugin.TariffSample;
 /// <para>The page's two settings, <c>lowPrice</c> and <c>highPrice</c>, are the prices per kWh on those windows, in
 /// the welcome's currency. A price left empty is <c>null</c> on its windows: Gleanvolt uses the owner's shared price.
 /// A saved price takes effect on the next answer.</para>
+///
+/// <para>Two more, <c>lowExportPrice</c> and <c>highExportPrice</c>, are what a kWh exported on those windows earns
+/// (gleanvolt#538). Empty is <c>null</c> again: the owner's export price. Gleanvolt uses them when the owner prices
+/// export from the tariff; an older Gleanvolt ignores them.</para>
 /// </summary>
 public sealed class SampleTariff(TimeProvider time, PluginSettings settings) : PluginFeed, ITariffSource
 {
@@ -27,6 +31,12 @@ public sealed class SampleTariff(TimeProvider time, PluginSettings settings) : P
 
     /// <summary>The price on the high windows, or null: the owner's.</summary>
     public decimal? HighPrice => Price(settings.Get("highPrice").Current);
+
+    /// <summary>What a kWh exported on the low windows earns, or null: the owner's.</summary>
+    public decimal? LowExportPrice => Price(settings.Get("lowExportPrice").Current);
+
+    /// <summary>What a kWh exported on the high windows earns, or null: the owner's.</summary>
+    public decimal? HighExportPrice => Price(settings.Get("highExportPrice").Current);
 
     public Task<TariffData> GetTariffAsync(TariffWelcome site, CancellationToken cancellationToken)
     {
@@ -57,6 +67,8 @@ public sealed class SampleTariff(TimeProvider time, PluginSettings settings) : P
         var today = DateOnly.FromDateTime(TimeZoneInfo.ConvertTime(now, zone).DateTime);
         var low = LowPrice;
         var high = HighPrice;
+        var lowExport = LowExportPrice;
+        var highExport = HighExportPrice;
         var windows = new List<TariffWindow>();
 
         foreach (var day in new[] { today, today.AddDays(1) })
@@ -70,10 +82,10 @@ public sealed class SampleTariff(TimeProvider time, PluginSettings settings) : P
 
                 if (lowStart > cursor)
                 {
-                    windows.Add(new TariffWindow(cursor, lowStart, TariffRate.High, high));
+                    windows.Add(new TariffWindow(cursor, lowStart, TariffRate.High, high, highExport));
                 }
 
-                windows.Add(new TariffWindow(lowStart, lowEnd, TariffRate.Low, low));
+                windows.Add(new TariffWindow(lowStart, lowEnd, TariffRate.Low, low, lowExport));
                 cursor = lowEnd;
             }
         }
@@ -90,7 +102,8 @@ public sealed class SampleTariff(TimeProvider time, PluginSettings settings) : P
 
         foreach (var window in windows)
         {
-            if (joined.Count > 0 && joined[^1].Rate == window.Rate && joined[^1].PricePerKwh == window.PricePerKwh)
+            if (joined.Count > 0 && joined[^1].Rate == window.Rate && joined[^1].PricePerKwh == window.PricePerKwh
+                && joined[^1].ExportPricePerKwh == window.ExportPricePerKwh)
             {
                 joined[^1] = joined[^1] with { End = window.End };
             }

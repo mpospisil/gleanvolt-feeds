@@ -111,6 +111,49 @@ public sealed class SampleTariffTests : IDisposable
         Assert.All(tariff.Build(Welcome, _time.GetUtcNow()).Windows.Where(window => window.Rate == TariffRate.Low), window => Assert.Equal(1.5m, window.PricePerKwh));
     }
 
+    [Fact]
+    public void NoExportPricesMeansEveryWindowsExportIsPricedByTheOwner()
+    {
+        var (tariff, _) = Tariff();
+
+        Assert.All(tariff.Build(Welcome, _time.GetUtcNow()).Windows, window => Assert.Null(window.ExportPricePerKwh));
+    }
+
+    [Fact]
+    public void SavedExportPricesArePublishedOnTheirWindows()
+    {
+        var (tariff, settings) = Tariff();
+        settings.Get("lowExportPrice").Save("0.4");
+        settings.Get("highExportPrice").Save("-0,2");
+
+        var windows = tariff.Build(Welcome, _time.GetUtcNow()).Windows;
+
+        // An export price is independent of the import price: these windows have none, so Gleanvolt uses the owner's.
+        Assert.All(windows.Where(window => window.Rate == TariffRate.Low), window => Assert.Equal(0.4m, window.ExportPricePerKwh));
+        Assert.All(windows.Where(window => window.Rate == TariffRate.High), window => Assert.Equal(-0.2m, window.ExportPricePerKwh));
+        Assert.All(windows, window => Assert.Null(window.PricePerKwh));
+    }
+
+    [Fact]
+    public void ExportPricesCanComeFromTheConfigurationToo()
+    {
+        var (tariff, _) = Tariff(("TariffSample:HighExportPrice", "1.25"));
+
+        Assert.All(tariff.Build(Welcome, _time.GetUtcNow()).Windows.Where(window => window.Rate == TariffRate.High), window => Assert.Equal(1.25m, window.ExportPricePerKwh));
+    }
+
+    [Fact]
+    public void TheMidnightJoinKeepsTheExportPrice()
+    {
+        var (tariff, settings) = Tariff();
+        settings.Get("lowExportPrice").Save("0.4");
+
+        var night = tariff.Build(Welcome, _time.GetUtcNow()).Windows.Single(window => window.Start == At(15, 22));
+
+        Assert.Equal(At(16, 6), night.End);
+        Assert.Equal(0.4m, night.ExportPricePerKwh);
+    }
+
     [Theory]
     [InlineData("2.1", 2.1)]
     [InlineData("2,1", 2.1)]
