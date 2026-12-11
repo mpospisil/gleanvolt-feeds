@@ -175,6 +175,18 @@ public sealed class HomePageTests : BunitContext
     }
 
     [Fact]
+    public async Task BothDaysStartCollapsed()
+    {
+        await PrimeAsync();
+
+        var page = Render<Home>();
+
+        // 96 rows a day is a long page: the owner opens a day to read it.
+        Assert.False(page.Find("#prices-today").HasAttribute("open"));
+        Assert.False(page.Find("#prices-tomorrow").HasAttribute("open"));
+    }
+
+    [Fact]
     public async Task TomorrowNotPublishedYet()
     {
         await PrimeAsync(tomorrow: false);
