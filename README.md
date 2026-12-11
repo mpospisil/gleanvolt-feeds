@@ -9,7 +9,7 @@ first. A feed fix ships here, without a Gleanvolt release.
 | Plugin | Kind | Service | Image | Page |
 |---|---|---|---|---|
 | [OpenWeather](openweather/README.md) | weather | OpenWeatherMap | `ghcr.io/mpospisil/gleanvolt-plugin-openweather` | 8096 |
-| [Spotovky](spotovky/README.md) | grid price | spotovky.cz | not released yet (Gleanvolt 1.5.0 or later) | 8106 |
+| [Spotovky](spotovky/README.md) | grid price | spotovky.cz | `ghcr.io/mpospisil/gleanvolt-plugin-spotovky` (Gleanvolt 1.5.0 or later) | 8106 |
 | [Solar forecast sample](solar-sample/README.md) | solar forecast | simulated | not released | 8104 |
 | [Tariff sample](tariff-sample/README.md) | tariff | simulated | not released | 8105 |
 
