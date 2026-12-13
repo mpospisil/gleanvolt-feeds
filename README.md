@@ -1,17 +1,43 @@
 # Gleanvolt feed plugins
 
-The feed plugins for [Gleanvolt](https://github.com/mpospisil/gleanvolt), the solar EV-charging controller. A feed
-plugin is a small program that supplies one kind of data to Gleanvolt: the weather, a solar forecast, an electricity
-tariff or grid prices. It only supplies data; Gleanvolt does the planning. It has its own page for its settings, such as an API key.
-Open that page from Gleanvolt's Settings → Plugins, or straight at its own address, where Gleanvolt's login is asked
-first. A feed fix ships here, without a Gleanvolt release.
+[Gleanvolt](https://github.com/mpospisil/gleanvolt) charges an electric car from your own solar power. A **feed
+plugin** gives it one kind of data from outside: the weather, grid prices, an electricity tariff or a solar forecast.
+It only supplies data; Gleanvolt does the planning. Each has its own page for its settings, such as an API key, which
+you open from Gleanvolt's **Settings → Plugins**. A feed fix ships here without a Gleanvolt release.
 
-| Plugin | Kind | Service | Image | Page |
-|---|---|---|---|---|
-| [OpenWeather](openweather/README.md) | weather | OpenWeatherMap | `ghcr.io/mpospisil/gleanvolt-plugin-openweather` | 8096 |
-| [Spotovky](spotovky/README.md) | grid price | spotovky.cz | not released yet (Gleanvolt 1.5.0 or later) | 8106 |
-| [Solar forecast sample](solar-sample/README.md) | solar forecast | simulated | not released | 8104 |
-| [Tariff sample](tariff-sample/README.md) | tariff | simulated | not released | 8105 |
+## The plugins
+
+Each plugin's README is its setup page.
+
+| Plugin | Gives | From |
+|---|---|---|
+| [OpenWeather](openweather/README.md) | the weather | OpenWeatherMap |
+| [Spotovky](spotovky/README.md) | grid prices (Czech spot market) | spotovky.cz |
+
+## Plugins by other authors
+
+| Plugin | Gives | Repository |
+|---|---|---|
+
+None yet. Wrote one in your own repository? [Open an issue](https://github.com/mpospisil/gleanvolt-feeds/issues) to
+have it listed here.
+
+## Your data source isn't here?
+
+You can add it: a weather service, your country's grid prices, your tariff or a solar forecast. Start from a sample
+made to be copied: [solar forecast](solar-sample/README.md) or [tariff](tariff-sample/README.md), or from the plugin
+here closest to yours. An AI agent such as Claude Code can do that work with you.
+[Add your own device](https://mpospisil.github.io/gleanvolt/latest/en/devices/add-your-own/) in Gleanvolt's manual has
+the steps. Then hand it in as a pull request here: it is reviewed and released with the others.
+
+## Images and pages
+
+| Plugin | Image | Page |
+|---|---|---|
+| openweather | `ghcr.io/mpospisil/gleanvolt-plugin-openweather` | 8096 |
+| spotovky | `ghcr.io/mpospisil/gleanvolt-plugin-spotovky` (Gleanvolt 1.5.0 or later) | 8106 |
+| solar-sample | not released | 8104 |
+| tariff-sample | not released | 8105 |
 
 Each released plugin is released on its own, by a tag `<name>-v<version>` such as `openweather-v1.4.0`, through
 [gleanvolt-plugin-release](https://github.com/mpospisil/gleanvolt-plugin-release), as an image (`linux/amd64`,
