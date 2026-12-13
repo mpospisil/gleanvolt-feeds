@@ -8,9 +8,8 @@ its tariff. Gleanvolt stores the prices and shows them, and what each interval's
 and **Energy** pages.
 
 Built on [`Gleanvolt.Feeds.Hosting`](https://github.com/mpospisil/gleanvolt/blob/main/src/Gleanvolt.Feeds.Hosting/README.md).
-**Not released yet**: it builds against the Gleanvolt 1.5.0 preview packages and needs Gleanvolt 1.5.0 or later. Once
-released, it ships from this repository with a tag `spotovky-v<version>`: an image,
-`ghcr.io/mpospisil/gleanvolt-plugin-spotovky`, a `.deb` and a zip per platform, as [OpenWeather](../openweather/README.md) does.
+Released from this repository with a tag `spotovky-v<version>`: an image, `ghcr.io/mpospisil/gleanvolt-plugin-spotovky`,
+a `.deb` and a zip per platform. It needs Gleanvolt 1.5.0 or later.
 
 ## The supplier terms
 
@@ -50,6 +49,60 @@ before then keep the earlier rate in Gleanvolt: a small difference.
 
 The page shows the status, whether Gleanvolt is connected, today's and tomorrow's import and export prices, the terms
 and the fees. It is in English and Czech. Prices: OTE-ČR via spotovky.cz, a free service with no guarantee of availability.
+
+## Run it
+
+The plugin needs no token and no address: started, it looks for Gleanvolt on the network and asks to be accepted.
+Accept it in Gleanvolt under **Settings → Plugins**, after checking that the code there matches the one on the plugin's
+page. It is listed there under **Grid prices**. The token it is given is kept in its data directory.
+
+**From the image** (`linux/amd64`, `linux/arm64`), beside Gleanvolt on the same machine:
+
+```sh
+docker run -d --name gleanvolt-plugin-spotovky --restart unless-stopped --init \
+  --network host \
+  -v gleanvolt-plugin-spotovky:/data \
+  ghcr.io/mpospisil/gleanvolt-plugin-spotovky:latest
+```
+
+The image runs as the non-root `app` user (UID 1654), and `/data` is that user's alone. A named volume takes those
+permissions over; a bind-mounted host directory must be `chown 1654:1654` and `chmod 700`. On a bridge network instead
+of the host's, publish the port (`-p 8106:8106`) and set `Gleanvolt:Endpoint` and `Gleanvolt:PageUrl`, since the plugin
+no longer shares Gleanvolt's `localhost`.
+
+**On the Pi, with Gleanvolt's deploy scripts:** add `spotovky` to `GLEANVOLT_PLUGINS` in `/opt/gleanvolt/.env`, then
+deploy. The compose service is `gleanvolt-plugin-spotovky` under the `spotovky` profile, its data in `plugins/spotovky`.
+
+**Debian, Ubuntu, Raspberry Pi OS (.deb):**
+
+```sh
+curl -fsSL https://github.com/mpospisil/gleanvolt-plugin-release/releases/latest/download/install.sh | sudo sh -s spotovky
+```
+
+This installs the newest `gleanvolt-plugin-spotovky` package and starts its systemd service at once (amd64 and arm64).
+Run it again to upgrade. Without the one-liner, download `gleanvolt-plugin-spotovky_<version>_arm64.deb` (or `amd64`)
+from the [releases](https://github.com/mpospisil/gleanvolt-feeds/releases) and run
+`sudo apt install ./gleanvolt-plugin-spotovky_<version>_arm64.deb`. Settings are in
+`/etc/gleanvolt-plugin-spotovky/plugin.env`, data in `/var/lib/gleanvolt-plugin-spotovky`. Check it with
+`systemctl status gleanvolt-plugin-spotovky` and `journalctl -u gleanvolt-plugin-spotovky`. `install.sh` refuses while
+a Docker copy of `spotovky` itself is running.
+
+**Windows (winget):**
+
+```sh
+winget install MartinPospisil.Gleanvolt.Plugin.Spotovky
+```
+
+Then run `gleanvolt-plugin-spotovky` in a terminal. It stops when the window closes. It keeps its settings in a `data`
+folder beside the program, wherever it is started from, or wherever `--DataDirectory=<path>` points. winget has it once
+the plugin's first submission is accepted; until then use the zip.
+
+**From a zip** (`win-x64`, `linux-x64`, `linux-arm64`): unpack `gleanvolt-plugin-spotovky-<version>-<platform>.zip`
+(one folder named for the platform, such as `linux-arm64/`) and run `Gleanvolt.Plugin.Spotovky` (`.exe` on Windows)
+from inside it, which then holds `data/`. It listens on `localhost` only; for another device add
+`--Urls=http://0.0.0.0:8106` and allow it through the firewall.
+
+**Open the page** from Gleanvolt's **Settings → Plugins**, or at `http://localhost:8106/`, and enter the fees.
 
 ## Run it (development)
 
