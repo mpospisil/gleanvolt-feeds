@@ -1,4 +1,5 @@
 [
   { "name": "openweather", "project": "OpenWeather", "section": "OpenWeather", "port": 8096, "kind": "feed", "winget": false },
-  { "name": "spotovky", "project": "Spotovky", "section": "Spotovky", "port": 8106, "kind": "feed", "winget": false }
+  { "name": "spotovky", "project": "Spotovky", "section": "Spotovky", "port": 8106, "kind": "feed", "winget": false },
+  { "name": "pvpc", "project": "Pvpc", "section": "Pvpc", "port": 8110, "kind": "feed", "winget": false }
 ]

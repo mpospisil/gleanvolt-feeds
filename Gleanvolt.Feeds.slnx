@@ -4,6 +4,10 @@
     <Project Path="openweather/src/Gleanvolt.Plugin.OpenWeather/Gleanvolt.Plugin.OpenWeather.csproj" />
     <Project Path="openweather/tests/Gleanvolt.Plugin.OpenWeather.Tests/Gleanvolt.Plugin.OpenWeather.Tests.csproj" />
   </Folder>
+  <Folder Name="/pvpc/">
+    <Project Path="pvpc/src/Gleanvolt.Plugin.Pvpc/Gleanvolt.Plugin.Pvpc.csproj" />
+    <Project Path="pvpc/tests/Gleanvolt.Plugin.Pvpc.Tests/Gleanvolt.Plugin.Pvpc.Tests.csproj" />
+  </Folder>
   <Folder Name="/solar-sample/">
     <Project Path="solar-sample/src/Gleanvolt.Plugin.SolarForecastSample/Gleanvolt.Plugin.SolarForecastSample.csproj" />
     <Project Path="solar-sample/tests/Gleanvolt.Plugin.SolarForecastSample.Tests/Gleanvolt.Plugin.SolarForecastSample.Tests.csproj" />
