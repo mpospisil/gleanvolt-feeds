@@ -88,6 +88,8 @@ public sealed class HomePageTests : BunitContext
         Assert.Contains("a negative price kept negative", page.Find("#export-terms").TextContent, StringComparison.Ordinal);
         Assert.Contains("cannot exceed its energy cost", page.Find("#export-terms").TextContent, StringComparison.Ordinal);
         Assert.Equal("Source: Red Eléctrica (REE), REData and ESIOS.", page.Find("#attribution").TextContent.Trim());
+        Assert.Equal("The PVPC and the surplus price with charts, on REE's page: esios.ree.es/en/pvpc", page.Find("#source-link").TextContent.Trim());
+        Assert.Equal("https://www.esios.ree.es/en/pvpc", page.Find("#source-link a").GetAttribute("href"));
     }
 
     [Fact]
@@ -172,6 +174,7 @@ public sealed class HomePageTests : BunitContext
         var page = Render<Home>();
 
         Assert.Equal("Zdroj: Red Eléctrica (REE), REData a ESIOS.", page.Find("#attribution").TextContent.Trim());
+        Assert.StartsWith("PVPC a cenu přebytků v grafech najdete na stránce REE:", page.Find("#source-link").TextContent.Trim(), StringComparison.Ordinal);
         Assert.Contains(page.FindAll("h2"), h2 => h2.TextContent == "Ceny elektřiny");
         Assert.Contains("nastavte distribuci na 0", page.Find("#import-terms").TextContent, StringComparison.Ordinal);
     }

@@ -21,6 +21,7 @@
   <data name="Export" xml:space="preserve"><value>Export</value></data>
   <data name="NoPricesYet" xml:space="preserve"><value>Zatím žádné ceny: Gleanvolt si o ně ještě neřekl.</value></data>
   <data name="NotPublishedYet" xml:space="preserve"><value>Zatím nezveřejněno. REE zveřejňuje zítřejší ceny zhruba ve 20:15–20:50 madridského času.</value></data>
+  <data name="SourceLink" xml:space="preserve"><value>PVPC a cenu přebytků v grafech najdete na stránce REE:</value></data>
   <data name="Attribution" xml:space="preserve"><value>Zdroj: Red Eléctrica (REE), REData a ESIOS.</value></data>
   <data name="UpdatedAt" xml:space="preserve"><value>Naposledy aktualizováno REE: {0}.</value></data>
   <data name="TokenHeading" xml:space="preserve"><value>Token ESIOS</value></data>

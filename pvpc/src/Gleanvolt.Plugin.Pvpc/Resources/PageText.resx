@@ -21,6 +21,7 @@
   <data name="Export" xml:space="preserve"><value>Export</value></data>
   <data name="NoPricesYet" xml:space="preserve"><value>No prices yet: Gleanvolt has not asked for them.</value></data>
   <data name="NotPublishedYet" xml:space="preserve"><value>Not published yet. REE publishes tomorrow's prices at about 20:15–20:50, Madrid time.</value></data>
+  <data name="SourceLink" xml:space="preserve"><value>The PVPC and the surplus price with charts, on REE's page:</value></data>
   <data name="Attribution" xml:space="preserve"><value>Source: Red Eléctrica (REE), REData and ESIOS.</value></data>
   <data name="UpdatedAt" xml:space="preserve"><value>Last updated by REE: {0}.</value></data>
   <data name="TokenHeading" xml:space="preserve"><value>ESIOS token</value></data>

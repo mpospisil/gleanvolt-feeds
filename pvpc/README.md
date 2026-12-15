@@ -78,12 +78,13 @@ removing it sends the prices again at once.
   stored.
 
 The page shows the status, whether Gleanvolt is connected, today's and tomorrow's import and export prices, what each
-price is and that distribution is 0, the source with its last update, and the token. It is in English and Czech.
+price is and that distribution is 0, the source with its last update and a link to REE's PVPC page, and the token.
+It is in English and Czech.
 
 **Source.** Data: Red Eléctrica de España (REE), from the [REData API](https://www.ree.es/es/datos/apidatos) and
 [ESIOS](https://www.esios.ree.es/). REE's [legal notice](https://www.ree.es/es/aviso-legal) allows personal, private
 and non-commercial informational use, naming REE as the source, without altering the data, and giving the date of its
-last update; the plugin's page does both. REE's own page for people is [esios.ree.es/es/pvpc](https://www.esios.ree.es/es/pvpc).
+last update; the plugin's page does both. REE's own page for people, with charts, is [esios.ree.es/en/pvpc](https://www.esios.ree.es/en/pvpc); the plugin's page links to it.
 
 ## Run it (development)
 
