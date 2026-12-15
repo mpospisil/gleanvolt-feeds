@@ -38,7 +38,7 @@ public sealed class GridTermsTests
     public void SpringClockChange()
     {
         var day = new DateOnly(2026, 3, 29);
-        var slots = GridTerms.Apply([Ree("ree-2026-03-29.json", day)], [Surplus("esios-1739-synthetic-2026-03-29.json", day)]);
+        var slots = GridTerms.Apply([Ree("ree-2026-03-29.json", day)], [Surplus("esios-1739-2026-03-29.json", day)]);
 
         Assert.Equal(92, slots.Count);
         Assert.Equal(TimeSpan.FromHours(23), slots[^1].End - slots[0].Start);
@@ -50,7 +50,7 @@ public sealed class GridTermsTests
     public void AutumnClockChange()
     {
         var day = new DateOnly(2026, 10, 25);
-        var slots = GridTerms.Apply([Ree("ree-2026-10-25.json", day)], [Surplus("esios-1739-synthetic-2026-10-25.json", day)]);
+        var slots = GridTerms.Apply([Ree("ree-2026-10-25.json", day)], [Surplus("esios-1739-2026-10-25.json", day)]);
 
         Assert.Equal(100, slots.Count);
         Assert.Equal(TimeSpan.FromHours(25), slots[^1].End - slots[0].Start);
@@ -72,14 +72,14 @@ public sealed class GridTermsTests
     public void NegativePricesKeepTheirSignBothWays()
     {
         var day = new DateOnly(2026, 3, 29);
-        var slots = GridTerms.Apply([Ree("ree-2026-03-29.json", day)], [Surplus("esios-1739-synthetic-2026-03-29.json", day)]);
+        var slots = GridTerms.Apply([Ree("ree-2026-03-29.json", day)], [Surplus("esios-1739-2026-03-29.json", day)]);
 
-        // 10:00 in Madrid (08:00 UTC): spot −0.5 … and a surplus price of −4.08 €/MWh, both negative per kWh.
+        // 10:00 in Madrid (08:00 UTC): spot −0.5 … and a surplus price of −4.77 €/MWh, both negative per kWh.
         var slot = slots.Single(s => s.Start == new DateTimeOffset(2026, 3, 29, 8, 0, 0, TimeSpan.Zero));
         Assert.True(slot.Import!.SpotPerKwh < 0);
-        Assert.Equal(-0.00408m, slot.Export!.FinalPerKwh);
+        Assert.Equal(-0.00477m, slot.Export!.FinalPerKwh);
         Assert.True(slot.Import.FinalPerKwh > 0, "the PVPC carries tolls and charges and stays positive");
-        Assert.Contains(slots, s => s.Export!.FinalPerKwh == -0.01062m);
+        Assert.Contains(slots, s => s.Export!.FinalPerKwh == -0.01284m);
     }
 
     [Fact]

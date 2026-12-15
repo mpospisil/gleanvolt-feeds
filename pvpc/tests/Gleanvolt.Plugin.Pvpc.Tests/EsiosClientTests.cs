@@ -30,8 +30,8 @@ public sealed class EsiosClientTests
     [Fact]
     public async Task ClockChangeDays()
     {
-        var spring = await Read(new(2026, 3, 29), Fixtures.File("esios-1739-synthetic-2026-03-29.json"));
-        var autumn = await Read(new(2026, 10, 25), Fixtures.File("esios-1739-synthetic-2026-10-25.json"));
+        var spring = await Read(new(2026, 3, 29), Fixtures.File("esios-1739-2026-03-29.json"));
+        var autumn = await Read(new(2026, 10, 25), Fixtures.File("esios-1739-2026-10-25.json"));
 
         Assert.Equal(23, spring!.Hours.Count);
         Assert.True(spring.Complete);
@@ -46,10 +46,10 @@ public sealed class EsiosClientTests
     [Fact]
     public async Task NegativeKeepsItsSign()
     {
-        var day = await Read(new(2026, 3, 29), Fixtures.File("esios-1739-synthetic-2026-03-29.json"));
+        var day = await Read(new(2026, 3, 29), Fixtures.File("esios-1739-2026-03-29.json"));
 
-        Assert.Equal(-10.62m, day!.Hours.Min(h => h.EurPerMwh));
-        Assert.Equal(-0.5m, day.Hours.Single(h => h.Start == new DateTimeOffset(2026, 3, 29, 6, 0, 0, TimeSpan.Zero)).EurPerMwh);
+        Assert.Equal(-12.84m, day!.Hours.Min(h => h.EurPerMwh));
+        Assert.Equal(-0.9m, day.Hours.Single(h => h.Start == new DateTimeOffset(2026, 3, 29, 6, 0, 0, TimeSpan.Zero)).EurPerMwh);
     }
 
     [Fact]

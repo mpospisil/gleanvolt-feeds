@@ -73,7 +73,7 @@ public sealed class PvpcFeedTests : IDisposable
         _stub.Ree(Dec14, Fixtures.File("ree-2026-12-14.json"));
         _stub.Ree(Dec15, Fixtures.File("ree-2026-12-15.json"));
         _stub.Esios(Dec14, Fixtures.File("esios-1739-latest-2026-12-14.json"));
-        _stub.Esios(Dec15, Fixtures.File("esios-1739-synthetic-2026-12-15.json"));
+        _stub.Esios(Dec15, Fixtures.File("esios-1739-2026-12-15.json"));
         var feed = Feed();
 
         var data = await feed.GetPricesAsync(Spain, CancellationToken.None);
@@ -329,7 +329,7 @@ public sealed class PvpcFeedTests : IDisposable
         var day = new DateOnly(2026, 10, 25);
         _time = new FakeTimeProvider(new DateTimeOffset(2026, 10, 25, 12, 0, 0, TimeSpan.Zero));
         _stub.Ree(day, Fixtures.File("ree-2026-10-25.json"));
-        _stub.Esios(day, Fixtures.File("esios-1739-synthetic-2026-10-25.json"));
+        _stub.Esios(day, Fixtures.File("esios-1739-2026-10-25.json"));
         var feed = Feed();
 
         var data = await feed.GetPricesAsync(Spain, CancellationToken.None);
