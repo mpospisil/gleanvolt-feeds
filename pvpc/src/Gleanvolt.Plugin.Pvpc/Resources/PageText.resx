@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="OnlyEur" xml:space="preserve"><value>REE publishes prices in EUR only; Gleanvolt uses {0}.</value></data>
+  <data name="Unreachable" xml:space="preserve"><value>{0} cannot be reached: {1}</value></data>
+  <data name="RateLimited" xml:space="preserve"><value>{0} is limiting requests; the plugin asks again later.</value></data>
+  <data name="ServiceChanged" xml:space="preserve"><value>{0} answered in a way this plugin does not understand; it may need an update.</value></data>
+  <data name="NoPrices" xml:space="preserve"><value>REE has no prices for today yet.</value></data>
+  <data name="NoToken" xml:space="preserve"><value>Enter your ESIOS token on the plugin's page for the export price. Import prices are sent without it.</value></data>
+  <data name="TokenRefused" xml:space="preserve"><value>ESIOS refused the token: check it on the plugin's page. Import prices are still sent.</value></data>
+  <data name="Prices" xml:space="preserve"><value>Grid prices</value></data>
+  <data name="ImportTerms" xml:space="preserve"><value>Import: the PVPC 2.0TD energy term for Península, network tolls and charges included, before taxes. Set distribution to 0 in Gleanvolt.</value></data>
+  <data name="ExportTerms" xml:space="preserve"><value>Export: REE's surplus energy price for compensación simplificada, a negative price kept negative. It is netted on your monthly bill and cannot exceed its energy cost: surplus beyond that earns nothing.</value></data>
+  <data name="Today" xml:space="preserve"><value>Today</value></data>
+  <data name="Tomorrow" xml:space="preserve"><value>Tomorrow</value></data>
+  <data name="Time" xml:space="preserve"><value>Time</value></data>
+  <data name="Import" xml:space="preserve"><value>Import</value></data>
+  <data name="Export" xml:space="preserve"><value>Export</value></data>
+  <data name="NoPricesYet" xml:space="preserve"><value>No prices yet: Gleanvolt has not asked for them.</value></data>
+  <data name="NotPublishedYet" xml:space="preserve"><value>Not published yet. REE publishes tomorrow's prices at about 20:15–20:50, Madrid time.</value></data>
+  <data name="SourceLink" xml:space="preserve"><value>The PVPC and the surplus price with charts, on REE's page:</value></data>
+  <data name="Attribution" xml:space="preserve"><value>Source: Red Eléctrica (REE), REData and ESIOS.</value></data>
+  <data name="UpdatedAt" xml:space="preserve"><value>Last updated by REE: {0}.</value></data>
+  <data name="TokenHeading" xml:space="preserve"><value>ESIOS token</value></data>
+  <data name="TokenIntro" xml:space="preserve"><value>The export price comes from ESIOS, which needs a personal token. REE gives one free: ask for it by email at consultasios@ree.es. Import prices need no token.</value></data>
+  <data name="Token" xml:space="preserve"><value>Token</value></data>
+  <data name="TokenNotSet" xml:space="preserve"><value>Not set</value></data>
+  <data name="TokenSaved" xml:space="preserve"><value>Saved (not shown)</value></data>
+  <data name="SourcePage" xml:space="preserve"><value>Saved on this page, kept in the plugin's data directory for its user only.</value></data>
+  <data name="SourceConfiguration" xml:space="preserve"><value>From the plugin's configuration (Pvpc:EsiosToken). A token saved here overrides it.</value></data>
+  <data name="SourceNone" xml:space="preserve"><value>No token: export prices are not sent.</value></data>
+  <data name="Save" xml:space="preserve"><value>Save</value></data>
+  <data name="Remove" xml:space="preserve"><value>Remove</value></data>
+  <data name="Saved" xml:space="preserve"><value>Saved. The prices are read again with it.</value></data>
+  <data name="NotKept" xml:space="preserve"><value>In use, but it could not be saved: the data directory is not writable, and a restart will forget it.</value></data>
+  <data name="Removed" xml:space="preserve"><value>Removed.</value></data>
+</root>

@@ -1,0 +1,171 @@
+@page "/"
+@implements IDisposable
+@inject PvpcFeed Feed
+@inject EsiosToken Token
+@inject TimeProvider Time
+@inject Gleanvolt.Providers.Client.GridPrice.GridPriceProviderConnection Connection
+
+@*
+    The plugin's page, shown on Gleanvolt's Settings under Grid prices: the feed layer's frame (the status, Gleanvolt,
+    when it last sent), the terms (what each price is, and that distribution is 0), today's and tomorrow's prices last
+    sent (each day collapsed until opened), REE as the source with its last update (REE's terms ask for both), and the
+    ESIOS token, never shown back.
+*@
+
+<FeedFrame>
+    <ChildContent>
+        <section>
+            <h2>@PageText.Prices</h2>
+
+            <p id="import-terms">@PageText.ImportTerms</p>
+            <p id="export-terms">@PageText.ExportTerms</p>
+
+            <details id="prices-today">
+                <summary>@PageText.Today</summary>
+                @DayTable(Today, PageText.NoPricesYet)
+            </details>
+
+            <details id="prices-tomorrow">
+                <summary>@PageText.Tomorrow</summary>
+                @DayTable(Today.AddDays(1), PageText.NotPublishedYet)
+            </details>
+
+            <p id="source-link">@PageText.SourceLink <a href="https://www.esios.ree.es/en/pvpc" target="_blank" rel="noopener">esios.ree.es/en/pvpc</a></p>
+
+            <p id="attribution" class="muted">
+                @PageText.Attribution
+                @if (UpdatedAt is { } updated)
+                {
+                    <span id="updated-at"> @Say.Of(nameof(PageText.UpdatedAt)).Format(Local(updated))</span>
+                }
+            </p>
+        </section>
+    </ChildContent>
+
+    <Settings>
+        <section>
+            <h2>@PageText.TokenHeading</h2>
+
+            <p class="muted">@PageText.TokenIntro</p>
+
+            <label for="esios-token">@PageText.Token</label>
+            <input id="esios-token" type="password" autocomplete="new-password" spellcheck="false" @bind="_token" @bind:event="oninput"
+                   placeholder="@(Token.Current is null ? PageText.TokenNotSet : PageText.TokenSaved)" />
+
+            <p class="muted" id="token-source">
+                @(Token.Source switch
+                {
+                    SettingSource.Page => PageText.SourcePage,
+                    SettingSource.Configuration => PageText.SourceConfiguration,
+                    _ => PageText.SourceNone,
+                })
+            </p>
+
+            <div class="actions">
+                <button type="button" id="token-save" disabled="@(_token.Trim().Length == 0)" @onclick="SaveAsync">@PageText.Save</button>
+                @if (Token.Source == SettingSource.Page)
+                {
+                    <button type="button" id="token-remove" class="secondary" @onclick="RemoveAsync">@PageText.Remove</button>
+                }
+            </div>
+
+            @if (_message is { } message)
+            {
+                <p id="token-message" class="@(_messageIsError ? "error" : "ok")">@message</p>
+            }
+        </section>
+    </Settings>
+</FeedFrame>
+
+@code {
+    private string _token = string.Empty;
+    private string? _message;
+    private bool _messageIsError;
+
+    // The viewer's culture, for the renders an event from another thread asks for.
+    private readonly ViewerCulture _viewer = new();
+
+    protected override void OnInitialized()
+    {
+        Feed.Changed += Refresh;
+        Token.Changed += Refresh;
+        Connection.Welcomed += OnWelcomed;
+    }
+
+    public void Dispose()
+    {
+        Feed.Changed -= Refresh;
+        Token.Changed -= Refresh;
+        Connection.Welcomed -= OnWelcomed;
+    }
+
+    private void OnWelcomed(GridPriceWelcome welcome) => Refresh();
+
+    private void Refresh() => _ = InvokeAsync(_viewer.Wrap(StateHasChanged));
+
+    private const string Unit = "EUR / kWh";
+
+    private DateOnly Today => Madrid.DayOf(Time.GetUtcNow());
+
+    private DateTimeOffset? UpdatedAt => new[] { Feed.ReeUpdatedAt, Feed.EsiosUpdatedAt }.Max();
+
+    private static string Local(DateTimeOffset at) =>
+        TimeZoneInfo.ConvertTime(at, Madrid.Zone).ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture);
+
+    private static string Cell(GridSlotPrice? price) => price?.FinalPerKwh.ToString("0.00000", CultureInfo.CurrentCulture) ?? "–";
+
+    private RenderFragment DayTable(DateOnly day, string none) => __builder =>
+    {
+        var slots = Feed.LastPrices
+            .Select(slot => (Local: TimeZoneInfo.ConvertTime(slot.Start, Madrid.Zone), slot.Import, slot.Export))
+            .Where(slot => DateOnly.FromDateTime(slot.Local.DateTime) == day)
+            .ToList();
+
+        if (slots.Count == 0)
+        {
+            <p class="muted">@none</p>
+            return;
+        }
+
+        <table>
+            <thead><tr><th>@PageText.Time</th><th>@PageText.Import (@Unit)</th><th>@PageText.Export (@Unit)</th></tr></thead>
+            <tbody>
+                @foreach (var slot in slots)
+                {
+                    <tr><td>@slot.Local.ToString("HH:mm", CultureInfo.InvariantCulture)</td><td>@Cell(slot.Import)</td><td>@Cell(slot.Export)</td></tr>
+                }
+            </tbody>
+        </table>
+    };
+
+    private async Task SaveAsync()
+    {
+        if (_token.Trim().Length == 0)
+        {
+            return;
+        }
+
+        var kept = Token.Save(_token);
+        _token = string.Empty;
+        _messageIsError = !kept;
+        _message = kept ? PageText.Saved : PageText.NotKept;
+        await PublishAsync();
+    }
+
+    private async Task RemoveAsync()
+    {
+        Token.Clear();
+        _messageIsError = false;
+        _message = PageText.Removed;
+        await PublishAsync();
+    }
+
+    // Gleanvolt gets the prices now, read with the token in use; the status says whether ESIOS took it.
+    private async Task PublishAsync()
+    {
+        if (Connection.IsAttached)
+        {
+            await Connection.PublishNowAsync();
+        }
+    }
+}

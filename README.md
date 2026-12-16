@@ -12,6 +12,7 @@ Each plugin's README is its setup page.
 | Plugin | Gives | From |
 |---|---|---|
 | [OpenWeather](openweather/README.md) | the weather | OpenWeatherMap |
+| [PVPC](pvpc/README.md) | grid prices (Spain, regulated PVPC 2.0TD, Península) | Red Eléctrica (REE) |
 | [Spotovky](spotovky/README.md) | grid prices (Czech spot market) | spotovky.cz |
 
 ## Plugins by other authors
@@ -36,6 +37,7 @@ the steps. Then hand it in as a pull request here: it is reviewed and released w
 |---|---|---|
 | openweather | `ghcr.io/mpospisil/gleanvolt-plugin-openweather` | 8096 |
 | spotovky | `ghcr.io/mpospisil/gleanvolt-plugin-spotovky` (Gleanvolt 1.5.0 or later) | 8106 |
+| pvpc | not released yet | 8110 |
 | solar-sample | not released | 8104 |
 | tariff-sample | not released | 8105 |
 

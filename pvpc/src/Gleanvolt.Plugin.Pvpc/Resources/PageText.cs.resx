@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="OnlyEur" xml:space="preserve"><value>REE zveřejňuje ceny jen v EUR; Gleanvolt používá {0}.</value></data>
+  <data name="Unreachable" xml:space="preserve"><value>{0} není dostupné: {1}</value></data>
+  <data name="RateLimited" xml:space="preserve"><value>{0} omezuje počet dotazů; plugin se zeptá znovu později.</value></data>
+  <data name="ServiceChanged" xml:space="preserve"><value>{0} odpovědělo způsobem, kterému tento plugin nerozumí; možná potřebuje aktualizaci.</value></data>
+  <data name="NoPrices" xml:space="preserve"><value>REE zatím nemá ceny na dnešek.</value></data>
+  <data name="NoToken" xml:space="preserve"><value>Pro exportní cenu zadejte na stránce pluginu svůj token ESIOS. Importní ceny se posílají i bez něj.</value></data>
+  <data name="TokenRefused" xml:space="preserve"><value>ESIOS token odmítlo: zkontrolujte ho na stránce pluginu. Importní ceny se posílají dál.</value></data>
+  <data name="Prices" xml:space="preserve"><value>Ceny elektřiny</value></data>
+  <data name="ImportTerms" xml:space="preserve"><value>Import: energetická složka PVPC 2.0TD pro Península, včetně síťových poplatků a odvodů, bez daní. V Gleanvoltu nastavte distribuci na 0.</value></data>
+  <data name="ExportTerms" xml:space="preserve"><value>Export: cena přebytků REE pro compensación simplificada, záporná cena zůstává záporná. Započítává se v měsíčním vyúčtování a nesmí přesáhnout cenu odebrané energie: přebytek nad ni nevydělá nic.</value></data>
+  <data name="Today" xml:space="preserve"><value>Dnes</value></data>
+  <data name="Tomorrow" xml:space="preserve"><value>Zítra</value></data>
+  <data name="Time" xml:space="preserve"><value>Čas</value></data>
+  <data name="Import" xml:space="preserve"><value>Import</value></data>
+  <data name="Export" xml:space="preserve"><value>Export</value></data>
+  <data name="NoPricesYet" xml:space="preserve"><value>Zatím žádné ceny: Gleanvolt si o ně ještě neřekl.</value></data>
+  <data name="NotPublishedYet" xml:space="preserve"><value>Zatím nezveřejněno. REE zveřejňuje zítřejší ceny zhruba ve 20:15–20:50 madridského času.</value></data>
+  <data name="SourceLink" xml:space="preserve"><value>PVPC a cenu přebytků v grafech najdete na stránce REE:</value></data>
+  <data name="Attribution" xml:space="preserve"><value>Zdroj: Red Eléctrica (REE), REData a ESIOS.</value></data>
+  <data name="UpdatedAt" xml:space="preserve"><value>Naposledy aktualizováno REE: {0}.</value></data>
+  <data name="TokenHeading" xml:space="preserve"><value>Token ESIOS</value></data>
+  <data name="TokenIntro" xml:space="preserve"><value>Exportní cena pochází z ESIOS, který potřebuje osobní token. REE ho dává zdarma: požádejte o něj e-mailem na consultasios@ree.es. Importní ceny token nepotřebují.</value></data>
+  <data name="Token" xml:space="preserve"><value>Token</value></data>
+  <data name="TokenNotSet" xml:space="preserve"><value>Nenastaven</value></data>
+  <data name="TokenSaved" xml:space="preserve"><value>Uložen (nezobrazuje se)</value></data>
+  <data name="SourcePage" xml:space="preserve"><value>Uložen na této stránce, v datové složce pluginu, přístupný jen jeho uživateli.</value></data>
+  <data name="SourceConfiguration" xml:space="preserve"><value>Z konfigurace pluginu (Pvpc:EsiosToken). Token uložený zde má přednost.</value></data>
+  <data name="SourceNone" xml:space="preserve"><value>Bez tokenu: exportní ceny se neposílají.</value></data>
+  <data name="Save" xml:space="preserve"><value>Uložit</value></data>
+  <data name="Remove" xml:space="preserve"><value>Odebrat</value></data>
+  <data name="Saved" xml:space="preserve"><value>Uloženo. Ceny se s ním načtou znovu.</value></data>
+  <data name="NotKept" xml:space="preserve"><value>Používá se, ale nepodařilo se ho uložit: do datové složky nelze zapisovat a restart ho zapomene.</value></data>
+  <data name="Removed" xml:space="preserve"><value>Odebráno.</value></data>
+</root>

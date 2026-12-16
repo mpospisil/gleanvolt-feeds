@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <!--
+    Spain's regulated PVPC 2.0TD (Península) as a Gleanvolt grid-price plugin: the import price is REE's published PVPC
+    energy term, tolls and charges included; the export price is REE's surplus energy price for compensación
+    simplificada. See README.md.
+  -->
+  <PropertyGroup>
+    <UserSecretsId>gleanvolt-plugin-pvpc</UserSecretsId>
+
+    <!--
+      Blazor's script (_framework/blazor.web.js) comes in a pack the SDK adds only when it sees .razor files at restore.
+      Without this an image restored from the project file alone has no script, and the page's buttons do nothing.
+    -->
+    <RequiresAspNetWebAssets>true</RequiresAspNetWebAssets>
+  </PropertyGroup>
+
+  <!-- The feed plugin host, from nuget.org: everything but the talk with REE and the PVPC terms. -->
+  <ItemGroup>
+    <PackageReference Include="Gleanvolt.Feeds.Hosting" Version="$(GleanvoltSdkVersion)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Gleanvolt.Plugin.Pvpc.Tests" />
+  </ItemGroup>
+
+</Project>
