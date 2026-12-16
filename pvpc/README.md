@@ -8,7 +8,8 @@ stores them and uses them for its [price limit](https://mpospisil.github.io/glea
 and [grid export control](https://mpospisil.github.io/gleanvolt/latest/en/using/grid-export/).
 
 Built on [`Gleanvolt.Feeds.Hosting`](https://github.com/mpospisil/gleanvolt/blob/main/src/Gleanvolt.Feeds.Hosting/README.md).
-Not released yet. It needs Gleanvolt 1.5.0 or later.
+Released from this repository with a tag `pvpc-v<version>`: an image, `ghcr.io/mpospisil/gleanvolt-plugin-pvpc`,
+a `.deb` and a zip per platform. It needs Gleanvolt 1.5.0 or later.
 
 ## The prices
 
@@ -85,6 +86,48 @@ It is in English and Czech.
 [ESIOS](https://www.esios.ree.es/). REE's [legal notice](https://www.ree.es/es/aviso-legal) allows personal, private
 and non-commercial informational use, naming REE as the source, without altering the data, and giving the date of its
 last update; the plugin's page does both. REE's own page for people, with charts, is [esios.ree.es/en/pvpc](https://www.esios.ree.es/en/pvpc); the plugin's page links to it.
+
+## Run it
+
+The plugin needs no token from Gleanvolt and no address: started, it looks for Gleanvolt on the network and asks to be
+accepted. Accept it in Gleanvolt under **Settings → Plugins**, after checking that the code there matches the one on
+the plugin's page. It is listed there under **Grid prices**. Then set Gleanvolt's prices as
+[The prices](#the-prices) says (distribution 0), and enter the ESIOS token on the plugin's page, which opens from
+Gleanvolt's **Grid export** page.
+
+**From the image** (`linux/amd64`, `linux/arm64`), beside Gleanvolt on the same machine:
+
+```sh
+docker run -d --name gleanvolt-plugin-pvpc --restart unless-stopped --init \
+  --network host \
+  -v gleanvolt-plugin-pvpc:/data \
+  ghcr.io/mpospisil/gleanvolt-plugin-pvpc:latest
+```
+
+The image runs as the non-root `app` user (UID 1654), and `/data` is that user's alone. A named volume takes those
+permissions over; a bind-mounted host directory must be `chown 1654:1654` and `chmod 700`. On a bridge network instead
+of the host's, publish the port (`-p 8110:8110`) and set `Gleanvolt:Endpoint` and `Gleanvolt:PageUrl`, since the plugin
+no longer shares Gleanvolt's `localhost`.
+
+**Debian, Ubuntu, Raspberry Pi OS (.deb):**
+
+```sh
+curl -fsSL https://github.com/mpospisil/gleanvolt-plugin-release/releases/latest/download/install.sh \
+  | sudo sh -s -- --repo mpospisil/gleanvolt-feeds --port 8110 pvpc
+```
+
+This installs the newest `gleanvolt-plugin-pvpc` package and starts its systemd service at once (amd64 and arm64).
+Run it again to upgrade. Without the one-liner, download `gleanvolt-plugin-pvpc_<version>_arm64.deb` (or `amd64`)
+from the [releases](https://github.com/mpospisil/gleanvolt-feeds/releases) and run
+`sudo apt install ./gleanvolt-plugin-pvpc_<version>_arm64.deb`. Settings are in
+`/etc/gleanvolt-plugin-pvpc/plugin.env`, data in `/var/lib/gleanvolt-plugin-pvpc`. Check it with
+`systemctl status gleanvolt-plugin-pvpc` and `journalctl -u gleanvolt-plugin-pvpc`.
+
+**From a zip** (`win-x64`, `linux-x64`, `linux-arm64`): unpack `gleanvolt-plugin-pvpc-<version>-<platform>.zip`
+(one folder named for the platform, such as `linux-arm64/`) and run `Gleanvolt.Plugin.Pvpc` (`.exe` on Windows)
+from inside it, which then holds `data/`. It listens on `localhost` only; for another device add
+`--Urls=http://0.0.0.0:8110` and allow it through the firewall. It stops when its window closes. winget doesn't have
+it yet.
 
 ## Run it (development)
 

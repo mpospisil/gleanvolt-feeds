@@ -37,7 +37,7 @@ the steps. Then hand it in as a pull request here: it is reviewed and released w
 |---|---|---|
 | openweather | `ghcr.io/mpospisil/gleanvolt-plugin-openweather` | 8096 |
 | spotovky | `ghcr.io/mpospisil/gleanvolt-plugin-spotovky` (Gleanvolt 1.5.0 or later) | 8106 |
-| pvpc | not released yet | 8110 |
+| pvpc | `ghcr.io/mpospisil/gleanvolt-plugin-pvpc` (Gleanvolt 1.5.0 or later) | 8110 |
 | solar-sample | not released | 8104 |
 | tariff-sample | not released | 8105 |
 
