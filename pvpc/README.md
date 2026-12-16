@@ -112,8 +112,7 @@ no longer shares Gleanvolt's `localhost`.
 **Debian, Ubuntu, Raspberry Pi OS (.deb):**
 
 ```sh
-curl -fsSL https://github.com/mpospisil/gleanvolt-plugin-release/releases/latest/download/install.sh \
-  | sudo sh -s -- --repo mpospisil/gleanvolt-feeds --port 8110 pvpc
+curl -fsSL https://github.com/mpospisil/gleanvolt-plugin-release/releases/latest/download/install.sh | sudo sh -s pvpc
 ```
 
 This installs the newest `gleanvolt-plugin-pvpc` package and starts its systemd service at once (amd64 and arm64).
