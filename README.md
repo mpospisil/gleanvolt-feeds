@@ -73,7 +73,7 @@ You don't need this repository to add another feed. Start a repository with a fo
 ([solar forecast](solar-sample/README.md), [tariff](tariff-sample/README.md)), and follow the
 [Gleanvolt.Feeds.Hosting README](https://github.com/mpospisil/gleanvolt/blob/main/src/Gleanvolt.Feeds.Hosting/README.md).
 Gleanvolt takes any feed plugin the owner accepts; the owner runs it. The contract is in Gleanvolt's
-[docs/PROVIDERS.md](https://github.com/mpospisil/gleanvolt/blob/main/docs/PROVIDERS.md).
+[Writing a plugin](https://github.com/mpospisil/gleanvolt/blob/main/docs/WRITING_A_PLUGIN.md).
 
 ## Building
 
